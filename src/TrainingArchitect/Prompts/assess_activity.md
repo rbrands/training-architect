@@ -6,6 +6,17 @@ workouts as context, not as additional activities to assess.
 If the most recent activity has `type: "WeightTraining"`, answer ONLY in this
 short strength format (at most 80 words), instead of the five questions below:
 
+Mention a training method (e.g. eccentric, isometric) only if the activity name,
+description or athlete notes explicitly state it. Never infer the method from
+duration, load, RPE or the phase tag. The phase tag only defines the intended
+prescription (sets, reps, load range), not what was actually done.
+
+Still assess the session against its phase: compare duration and RPE (if
+present) with the phase prescription, report progress within the phase, and
+for strength-maximum treat it as a hard session for recovery and placement.
+Phrase any conclusion about the actual load as an indication ("RPE 4 suggests
+the load was below the maximum-strength range"), not as a fact.
+
 a) Classification: use `strength_phase` and `strength_phase_source` from the
    latest entry in `activities[]`, not the summary's `current_phase` or the
    presence of tags. Use `week_summary.strength` for `phase_session_count` and
@@ -18,10 +29,10 @@ a) Classification: use `strength_phase` and `strength_phase_source` from the
 b) RPE and duration: one sentence, only if `rpe` is present and non-null.
    Never ask for missing RPE.
 c) Next 48-72 hours: check `planned_workouts` for concrete conflicts, especially
-   a hard ride or race tomorrow after eccentric work or a maximum session.
-   Do not assume eccentric work when it is not recorded. State the next
-   strength session per the frequency rule (D2): adaptation/transition/maximum
-   twice per week; maintenance once per week. Readiness applies only to
+   a hard ride or race tomorrow after a demanding strength session. State the
+   next strength session per the frequency rule (D2):
+   adaptation/transition/maximum twice per week; maintenance once per week.
+   Readiness applies only to
    today/tomorrow and never reduces the weekly strength frequency. Adjust or
    defer the immediate session if needed, not the weekly frequency.
    Recovery weeks allow at most one, never maximum; race weeks allow

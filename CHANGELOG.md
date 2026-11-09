@@ -7,6 +7,11 @@ and this project follows [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 
+## [1.13.1] - 2026-11-09
+
+### Changed
+- Strength activity assessments now compare duration and RPE with the phase prescription, report progress within the phase, and treat maximum-strength sessions as hard sessions for recovery and placement. Training methods are only mentioned when explicitly recorded, and actual load conclusions are phrased as indications.
+
 ## [1.13.0] - 2026-11-05
 
 ### Added
