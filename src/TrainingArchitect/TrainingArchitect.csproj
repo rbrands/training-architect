@@ -19,14 +19,14 @@
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.*" />
     <PackageReference Include="Microsoft.Identity.Web" Version="*" />
     <PackageReference Include="Microsoft.Identity.Web.UI" Version="*" />
-    <PackageReference Include="Markdig" Version="1.4.0" />
+    <PackageReference Include="Markdig" Version="1.6.0" />
     <PackageReference Include="Azure.Storage.Blobs" Version="12.*" />
     <PackageReference Include="Azure.AI.Extensions.OpenAI" Version="1.*" />
     <PackageReference Include="Azure.AI.Projects" Version="2.*" />
     <PackageReference Include="Azure.Extensions.AspNetCore.Configuration.Secrets" Version="1.*" />
     <PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="3.*" />
-    <PackageReference Include="ModelContextProtocol" Version="2.2.0" />
-    <PackageReference Include="ModelContextProtocol.Core" Version="2.2.0" />
+    <PackageReference Include="ModelContextProtocol" Version="2.4.0" />
+    <PackageReference Include="ModelContextProtocol.Core" Version="2.4.0" />
     <PackageReference Include="Syncfusion.Blazor.Grid" Version="34.2.9" />
     <PackageReference Include="Syncfusion.Blazor.RichTextEditor" Version="34.2.9" />
     <PackageReference Include="Syncfusion.Blazor.Themes" Version="34.2.9" />
