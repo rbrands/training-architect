@@ -17,6 +17,7 @@ public class AthleteProfileGoalTests
     [InlineData(AthleteProfileGoal.Fitness, "fitness")]
     [InlineData(AthleteProfileGoal.Cross, "cross")]
     [InlineData(AthleteProfileGoal.ZwiftRacing, "zwift")]
+    [InlineData(AthleteProfileGoal.Gravel, "gravel")]
     public void CoachRequests_UseSelectedGoalAsDisciplineType(AthleteProfileGoal goal, string expected)
     {
         var coach = new Coach();
@@ -44,6 +45,8 @@ public class AthleteProfileGoalTests
     [InlineData(3, AthleteProfileGoal.RoadRace)]
     [InlineData(4, AthleteProfileGoal.Fitness)]
     [InlineData(5, AthleteProfileGoal.Cross)]
+    [InlineData(6, AthleteProfileGoal.ZwiftRacing)]
+    [InlineData(7, AthleteProfileGoal.Gravel)]
     public void StoredCredential_ExistingGoalValuesRemainCompatible(int storedValue, AthleteProfileGoal expected)
     {
         var credential = JsonSerializer.Deserialize<StoredCredential>($"{{\"ProfileGoal\":{storedValue}}}");
@@ -83,5 +86,16 @@ public class AthleteProfileGoalTests
 
         Assert.NotNull(restored);
         Assert.Equal(AthleteProfileGoal.ZwiftRacing, restored.ProfileGoal);
+    }
+
+    [Fact]
+    public void StoredCredential_GravelRoundTrips()
+    {
+        var credential = new StoredCredential { ProfileGoal = AthleteProfileGoal.Gravel };
+
+        var restored = JsonSerializer.Deserialize<StoredCredential>(JsonSerializer.Serialize(credential));
+
+        Assert.NotNull(restored);
+        Assert.Equal(AthleteProfileGoal.Gravel, restored.ProfileGoal);
     }
 }

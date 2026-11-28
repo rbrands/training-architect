@@ -29,7 +29,8 @@ public enum AthleteProfileGoal
     RoadRace,
     Fitness,
     Cross,
-    ZwiftRacing
+    ZwiftRacing,
+    Gravel
 }
 
 public interface IAthleteSession

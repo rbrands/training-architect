@@ -6,6 +6,11 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.13.3] - 2026-11-28
+
+### Added
+- Added Gravel Race to the Athlete Goal selector. It is sent to the coaching agent as `gravel` and is remembered with the connection settings.
+
 ## [1.13.2] - 2026-11-09
 
 ### Changed
