@@ -1590,8 +1590,9 @@
 
     private MetricsSnapshot.DfaA1WeeklyEstimateSnapshot? BuildDfaA1WeeklyEstimate()
     {
+        var root = GetOverviewRoot();
         var estimate = GetNestedProperty(
-            GetObjectProperty(GetOverviewRoot(), "week_summary"),
+            GetObjectProperty(root, "week_summary"),
             "aerobic_threshold_estimate");
         if (estimate is null)
         {
@@ -1605,9 +1606,41 @@
             GetDoubleProperty(estimate.Value, "z2_upper_power"),
             GetDoubleProperty(estimate.Value, "delta_pct"),
             GetIntProperty(estimate.Value, "rides_used"),
-            GetIntProperty(estimate.Value, "threshold_windows_total"));
+            GetIntProperty(estimate.Value, "threshold_windows_total"),
+            BuildDfaA1Rides(root));
 
         return snapshot.HasData ? snapshot : null;
+    }
+
+    private static IReadOnlyList<MetricsSnapshot.DfaA1RideSnapshot> BuildDfaA1Rides(JsonElement? root)
+    {
+        if (GetAnyProperty(root, "activities") is not { ValueKind: JsonValueKind.Array } activities)
+        {
+            return [];
+        }
+
+        var rides = new List<MetricsSnapshot.DfaA1RideSnapshot>();
+
+        foreach (var activity in activities.EnumerateArray())
+        {
+            if (GetObjectProperty(activity, "dfa_a1_summary") is not { } summary)
+            {
+                continue;
+            }
+
+            rides.Add(new MetricsSnapshot.DfaA1RideSnapshot(
+                TryGetDateProperty(activity, "date", out var date) ? date : null,
+                GetStringProperty(activity, "name"),
+                GetAnyProperty(summary, "valid")?.ValueKind == JsonValueKind.True,
+                GetDoubleProperty(summary, "power_at_0_75"),
+                GetDoubleProperty(summary, "hr_at_0_75"),
+                GetDoubleProperty(summary, "power_at_0_75_pct_ftp"),
+                GetDoubleProperty(summary, "time_above_0_75_pct"),
+                GetIntProperty(summary, "threshold_windows"),
+                GetStringProperty(summary, "reason")));
+        }
+
+        return rides;
     }
 
     private MetricsSnapshot.StrengthSnapshot? BuildStrengthSnapshot()

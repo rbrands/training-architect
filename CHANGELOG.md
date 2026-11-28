@@ -10,6 +10,7 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 - Added Gravel Race to the Athlete Goal selector. It is sent to the coaching agent as `gravel` and is remembered with the connection settings.
+- The DFA a1 weekly summary on the Coach dashboard can be expanded to show the per-ride values from `activities[].dfa_a1_summary`: power and heart rate at DFA a1 0.75, power as % FTP, time above 0.75, and threshold windows. Rides that carry a summary but are not part of the weekly estimate are listed with the reason.
 
 ## [1.13.2] - 2026-11-09
 

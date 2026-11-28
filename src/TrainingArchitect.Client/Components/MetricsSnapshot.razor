@@ -359,6 +359,62 @@
                 {
                     <p class="coach-dfa-a1-weekly-confidence">Treat this as a day-form observation, not a zone verdict.</p>
                 }
+                @if (DfaA1WeeklyEstimate.Rides is { Count: > 0 } dfaA1Rides)
+                {
+                    <button type="button"
+                            class="coach-dfa-a1-rides-toggle"
+                            aria-expanded="@(DfaA1RidesVisible ? "true" : "false")"
+                            @onclick="ToggleDfaA1Rides">
+                        <span class="coach-dfa-a1-rides-toggle-icon" aria-hidden="true">&#9656;</span>
+                        <span>@(DfaA1RidesVisible ? "Hide" : "Show") ride values (@dfaA1Rides.Count)</span>
+                    </button>
+                    @if (DfaA1RidesVisible)
+                    {
+                        <ul class="coach-dfa-a1-rides" aria-label="DFA a1 values per ride">
+                            @foreach (var ride in dfaA1Rides)
+                            {
+                                <li class="@(ride.IsUsedInEstimate ? null : "is-excluded")">
+                                    <div class="coach-dfa-a1-ride-header">
+                                        @if (ride.Date is not null)
+                                        {
+                                            <span class="coach-dfa-a1-ride-date">@FormatDfaA1RideDate(ride.Date.Value)</span>
+                                        }
+                                        <span class="coach-dfa-a1-ride-name">@(ride.Name ?? "Ride")</span>
+                                    </div>
+                                    @if (ride.IsValid)
+                                    {
+                                        <dl class="coach-dfa-a1-ride-metrics">
+                                            @if (ride.PowerAt075 is not null)
+                                            {
+                                                <div><dt>Power at 0.75</dt><dd>@FormatWatts(ride.PowerAt075.Value)</dd></div>
+                                            }
+                                            @if (ride.HrAt075 is not null)
+                                            {
+                                                <div><dt>Heart rate at 0.75</dt><dd>@FormatHeartRate(ride.HrAt075.Value)</dd></div>
+                                            }
+                                            @if (ride.PowerAt075PctFtp is not null)
+                                            {
+                                                <div><dt>% FTP</dt><dd>@FormatPercent(ride.PowerAt075PctFtp.Value)%</dd></div>
+                                            }
+                                            @if (ride.TimeAbove075Pct is not null)
+                                            {
+                                                <div><dt>Time above 0.75</dt><dd>@FormatPercent(ride.TimeAbove075Pct.Value)%</dd></div>
+                                            }
+                                            @if (ride.ThresholdWindows is not null)
+                                            {
+                                                <div><dt>Threshold windows</dt><dd>@ride.ThresholdWindows</dd></div>
+                                            }
+                                        </dl>
+                                    }
+                                    @if (!ride.IsUsedInEstimate)
+                                    {
+                                        <p class="coach-dfa-a1-ride-note">@GetDfaA1RideExclusionNote(ride)</p>
+                                    }
+                                </li>
+                            }
+                        </ul>
+                    }
+                }
             </section>
         }
 
@@ -597,6 +653,8 @@
 
     private bool StrengthDetailsVisible { get; set; }
 
+    private bool DfaA1RidesVisible { get; set; }
+
     private static readonly IReadOnlyList<FtpCategorySnapshot> FtpCategories =
     [
         new("beginner", "Beginner", 1, "#6f8eaa"),
@@ -705,6 +763,26 @@
     private void ToggleStrengthDetails()
     {
         StrengthDetailsVisible = !StrengthDetailsVisible;
+    }
+
+    private void ToggleDfaA1Rides()
+    {
+        DfaA1RidesVisible = !DfaA1RidesVisible;
+    }
+
+    private static string FormatDfaA1RideDate(DateOnly date) =>
+        date.ToString("ddd dd MMM", CultureInfo.InvariantCulture);
+
+    private static string GetDfaA1RideExclusionNote(DfaA1RideSnapshot ride)
+    {
+        if (ride.IsValid)
+        {
+            return "Not part of the weekly estimate: too few windows near DFA a1 0.75.";
+        }
+
+        return string.IsNullOrWhiteSpace(ride.InvalidReason)
+            ? "Not part of the weekly estimate: the R-R data did not pass the quality check."
+            : $"Not part of the weekly estimate: {ride.InvalidReason.Trim().TrimEnd('.')}.";
     }
 
     private static string GetStrengthPhaseAbbreviation(string phase) => phase switch
@@ -1174,7 +1252,8 @@
         double? Z2UpperPower,
         double? DeltaPct,
         int? RidesUsed,
-        int? ThresholdWindowsTotal)
+        int? ThresholdWindowsTotal,
+        IReadOnlyList<DfaA1RideSnapshot>? Rides = null)
     {
         public bool HasData =>
             PowerAt075 is not null
@@ -1184,6 +1263,27 @@
             || DeltaPct is not null
             || RidesUsed is not null
             || ThresholdWindowsTotal is not null;
+    }
+
+    /// <summary>
+    /// Per-ride DFA a1 reading taken from <c>activities[].dfa_a1_summary</c>.
+    /// </summary>
+    public sealed record DfaA1RideSnapshot(
+        DateOnly? Date,
+        string? Name,
+        bool IsValid,
+        double? PowerAt075,
+        double? HrAt075,
+        double? PowerAt075PctFtp,
+        double? TimeAbove075Pct,
+        int? ThresholdWindows,
+        string? InvalidReason)
+    {
+        /// <summary>
+        /// Indicates whether the ride contributes to the weekly estimate, which only
+        /// aggregates valid rides that produced a power value at DFA a1 0.75.
+        /// </summary>
+        public bool IsUsedInEstimate => IsValid && PowerAt075 is not null;
     }
 
     public sealed record TrainingLoadWeekSnapshot(

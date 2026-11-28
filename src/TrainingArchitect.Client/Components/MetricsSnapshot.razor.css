@@ -527,6 +527,103 @@
     content: " · ";
 }
 
+.coach-dfa-a1-rides-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #285d4a;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.coach-dfa-a1-rides-toggle:hover span:last-child,
+.coach-dfa-a1-rides-toggle:focus-visible span:last-child {
+    text-decoration: underline;
+}
+
+.coach-dfa-a1-rides-toggle-icon {
+    display: inline-block;
+    transition: transform 0.15s ease;
+}
+
+.coach-dfa-a1-rides-toggle[aria-expanded="true"] .coach-dfa-a1-rides-toggle-icon {
+    transform: rotate(90deg);
+}
+
+.coach-dfa-a1-rides {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.coach-dfa-a1-rides li {
+    min-width: 0;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid #d9eee6;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.coach-dfa-a1-rides li.is-excluded {
+    border-style: dashed;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.coach-dfa-a1-ride-header {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.5rem;
+    color: #204638;
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.coach-dfa-a1-ride-date {
+    color: #557267;
+    font-size: 0.68rem;
+    white-space: nowrap;
+}
+
+.coach-dfa-a1-ride-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.coach-dfa-a1-ride-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+    gap: 0.3rem 0.6rem;
+    margin: 0.35rem 0 0;
+}
+
+.coach-dfa-a1-ride-metrics dt {
+    color: #557267;
+    font-size: 0.62rem;
+    font-weight: 700;
+}
+
+.coach-dfa-a1-ride-metrics dd {
+    margin: 0.05rem 0 0;
+    color: #204638;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.coach-dfa-a1-ride-note {
+    margin: 0.3rem 0 0;
+    color: #557267;
+    font-size: 0.68rem;
+    line-height: 1.4;
+}
+
 .coach-load-history-header {
     display: flex;
     align-items: center;
