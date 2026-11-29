@@ -64,12 +64,12 @@ public sealed class PromptBuilderTests
 
         var prompt = PromptBuilder.BuildAssessPrompt(
             new AssessRequest(athleteData, "fitness", "en", AssessmentType.Activity));
-        var strengthSection = prompt[..prompt.IndexOf("## Other activities", StringComparison.Ordinal)];
+        var strengthSection = prompt[..prompt.IndexOf("## Run activity", StringComparison.Ordinal)];
 
         Assert.Contains(athleteData, prompt);
         Assert.DoesNotContain("{{athlete_data}}", prompt);
         Assert.Contains("at most 80 words", strengthSection);
-        Assert.Contains("instead of the five questions below", strengthSection);
+        Assert.Contains("instead of the other sections below", strengthSection);
         Assert.Contains("`strength_phase` and `strength_phase_source`", strengthSection);
         Assert.Contains("latest entry in `activities[]`, not the summary's `current_phase`", strengthSection);
         Assert.Contains("`phase_session_count` and", strengthSection);
@@ -157,6 +157,73 @@ public sealed class PromptBuilderTests
         Assert.Contains("include rest-day decay", rideSection);
         Assert.Contains("never describe them as the effect of this session", rideSection);
         Assert.Contains("5. What do I take away", rideSection);
+    }
+
+    [Fact]
+    public void BuildAssessPrompt_Week_IncludesRunningRulesAndRideOnlyLoadComparison()
+    {
+        const string athleteData = """
+            {"training_load_history":[{"ride_load":329,"run_load":57,"total_training_load":386,"weekly_load_target":327,"achievement_pct":100.6}],
+             "week_summary":{"ride_load":220,"run_load":44,"running":{"status":"building"},"run_sessions":1},
+             "activities":[{"type":"Run","is_hard_session":true,"hard_session_reason":"returning_run","run_status_before":"returning"}]}
+            """;
+
+        var prompt = PromptBuilder.BuildAssessPrompt(
+            new AssessRequest(athleteData, "fitness", "en", AssessmentType.Week));
+        var normalized = System.Text.RegularExpressions.Regex.Replace(prompt, @"\s+", " ");
+        var strength = prompt.IndexOf("**Strength**", StringComparison.Ordinal);
+        var running = prompt.IndexOf("**Running**", StringComparison.Ordinal);
+        var fueling = prompt.IndexOf("**Fueling**", StringComparison.Ordinal);
+
+        Assert.Contains(athleteData, prompt);
+        Assert.DoesNotContain("{{athlete_data}}", prompt);
+        Assert.True(strength >= 0 && running > strength && fueling > running);
+        Assert.Contains("`week_summary.running` is present and not null or `week_summary.run_sessions` > 0", normalized);
+        Assert.Contains("Otherwise skip this block and do not mention running anywhere in the analysis", normalized);
+        Assert.Contains("Use each entry's `ride_load` for Ride load and comparison with `weekly_load_target`", normalized);
+        Assert.Contains("`achievement_pct` is Ride-based (`ride_load` / `weekly_load_target`)", normalized);
+        Assert.Contains("using `week_summary.ride_load` for Ride TSS and the Ride target comparison", normalized);
+        Assert.Contains("`total_training_load` is Ride + Run", normalized);
+        Assert.Contains("Never derive Ride load by subtracting Run load from total load", normalized);
+        Assert.Contains("`run_load` separately wherever it is greater than 0; never count it toward the Ride target", normalized);
+        Assert.Contains("each activity's `is_hard_session`", normalized);
+        Assert.Contains("`\"returning_run\"` is hard for day spacing only and does not count toward the 50+ hard-session cap", normalized);
+        Assert.Contains("Never report hard rides as the total when hard runs exist", normalized);
+        Assert.Contains("including hard runs when running is in use", normalized);
+        Assert.Contains("`week_summary.running.status`", normalized);
+        Assert.Contains("`runs_per_7d_last_6` and `run_minutes_per_7d_last_6`", normalized);
+        Assert.Contains("`hard_session_reason`, and `run_status_before`", normalized);
+        Assert.Contains("intensity run during `returning` or `building` as premature", normalized);
+        Assert.Contains("same day as, the day before, or the day after a hard ride", normalized);
+        Assert.Contains("heart-rate based and under-reads short intervals", normalized);
+        Assert.Contains("the data quality check reports gaps", normalized);
+        Assert.Contains("frequency and easy versus hard only. Do not prescribe run workouts", normalized);
+        Assert.Contains("Runs carry no fueling data; assess fueling for rides only", normalized);
+    }
+
+    [Fact]
+    public void BuildAssessPrompt_Run_UsesRunRulesInsteadOfRideQuestions()
+    {
+        const string athleteData = """
+            {"activities":[{"type":"Run","is_hard_session":true,"hard_session_reason":"returning_run",
+                            "run_status_before":"returning","load_source":"hr"}]}
+            """;
+
+        var prompt = PromptBuilder.BuildAssessPrompt(
+            new AssessRequest(athleteData, "fitness", "en", AssessmentType.Activity));
+        var runStart = prompt.IndexOf("## Run activity", StringComparison.Ordinal);
+        var otherStart = prompt.IndexOf("## Other activities", StringComparison.Ordinal);
+        Assert.True(runStart >= 0 && otherStart > runStart);
+        var runSection = System.Text.RegularExpressions.Regex.Replace(prompt[runStart..otherStart], @"\s+", " ");
+
+        Assert.Contains(athleteData, prompt);
+        Assert.Contains("`type: \"Run\"`, `\"TrailRun\"`, or `\"VirtualRun\"`", runSection);
+        Assert.Contains("`is_hard_session`, `hard_session_reason`, and `run_status_before`", runSection);
+        Assert.Contains("hard for day spacing only, not for the 50+ hard-session cap", runSection);
+        Assert.Contains("intensity run during `returning` or `building` as premature", runSection);
+        Assert.Contains("heart-rate based and under-reads short intervals", runSection);
+        Assert.Contains("Do not apply ride-only power, cycling zone, or fueling questions to a run. Stop here for runs", runSection);
+        Assert.Contains("For activities other than WeightTraining or runs", prompt[otherStart..]);
     }
 
     [Fact]

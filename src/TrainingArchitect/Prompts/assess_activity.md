@@ -4,7 +4,7 @@ workouts as context, not as additional activities to assess.
 ## Strength activity
 
 If the most recent activity has `type: "WeightTraining"`, answer ONLY in this
-short strength format (at most 80 words), instead of the five questions below:
+short strength format (at most 80 words), instead of the other sections below:
 
 Mention a training method (e.g. eccentric, isometric) only if the activity name,
 description or athlete notes explicitly state it. Never infer the method from
@@ -43,9 +43,34 @@ Do not discuss fueling, pacing, decoupling, W', cycling zones, power-based
 training quality, or CTL/ATL/form for strength sessions. Do not treat absent
 ride-specific metrics as zero. Stop here for WeightTraining.
 
+## Run activity
+
+If the most recent activity is a run (`type: "Run"`, `"TrailRun"`, or
+`"VirtualRun"`), assess only that run using its available run-specific fields,
+duration, pace, heart rate, load, and RPE. Use `is_hard_session`,
+`hard_session_reason`, and `run_status_before` to describe its intensity and
+context. A run with reason `"returning_run"` is hard for day spacing only, not
+for the 50+ hard-session cap (see `decision-process.md`, Hard-session cap);
+do not treat that flag alone as proof of hard intensity.
+Apply the Running rules in `interpretation-rules.md`: flag an intensity run
+during `returning` or `building` as premature.
+
+Assess placement relative to key rides and strength, including a run on the same
+day as, the day before, or the day after a hard ride. If `load_source` is
+`"hr"`, explain that run load is heart-rate based and under-reads short
+intervals. Use CTL/ATL/form and their deltas only as overall context since the
+previous exported activity, including rest-day decay, not as the effect of this
+run alone. Give a brief recovery takeaway for the next 48-72 hours without
+prescribing a run workout.
+
+Do not discuss missing threshold pace, decoupling, DFA a1, W', power data, or
+fueling for runs, and do not mention run settings; the data quality check
+reports gaps. Runs carry no fueling data. Do not apply ride-only power, cycling
+zone, or fueling questions to a run. Stop here for runs.
+
 ## Other activities
 
-For activities other than WeightTraining, answer the following questions:
+For activities other than WeightTraining or runs, answer the following questions:
 1. What was the training quality (VO2max stimulus, threshold stimulus, base)?
 2. How was load management (pacing, heart rate decoupling, W' usage)?
    If the activity has a `dfa_a1_summary`, include the in-ride aerobic reading:

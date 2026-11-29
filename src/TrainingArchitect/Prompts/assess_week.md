@@ -10,16 +10,28 @@ Summarize and assess:
 
 **Load Balance**
 - Assess target achievement and actual Ride load across the four completed
-  weeks in `training_load_history`
+  weeks in `training_load_history`. Use each entry's `ride_load` for Ride load
+  and comparison with `weekly_load_target`; `achievement_pct` is Ride-based
+  (`ride_load` / `weekly_load_target`).
 - Distinguish a single-week outlier from a repeated over- or under-target pattern
-- Compare the current week's Ride load (TSS, hours) with the recent pattern
+- Compare the current week's Ride load (TSS, hours) with the recent pattern,
+  using `week_summary.ride_load` for Ride TSS and the Ride target comparison.
+- `total_training_load` is Ride + Run. Never derive Ride load by subtracting
+  Run load from total load. When running is in use as defined below, mention
+  `run_load` separately wherever it is greater than 0; never count it toward
+  the Ride target.
 - Development of CTL, ATL, and form (TSB)
 - Assessment: Was the week overdone, appropriate, or too light?
 
 **Training Quality**
 - Which key ride sessions were completed?
 - How was ride intensity distribution (Zone 1-2 vs. Zone 4-6)? Do not include
-  `WeightTraining` in ride zones or intensity distribution.
+  runs or `WeightTraining` in ride zones or intensity distribution.
+- Count hard sessions across rides and, when running is in use, runs using
+  each activity's `is_hard_session`. A run with `hard_session_reason` equal
+  to `"returning_run"` is hard for day spacing only and does not count toward
+  the 50+ hard-session cap (see `decision-process.md`, Hard-session cap).
+  Never report hard rides as the total when hard runs exist.
 - Is an important training stimulus missing?
 - If `week_summary.aerobic_threshold_estimate` is present, report
   `power_at_0_75` and `hr_at_0_75`, with `rides_used` and
@@ -40,7 +52,7 @@ Summarize and assess:
   this block and do not mention strength in the analysis.
 - Report the current phase and session count versus the phase target, sessions
   this week versus the phase frequency rule, and placement relative to key
-  sessions.
+  sessions, including hard runs when running is in use.
 - Weekly strength frequency (D2): adaptation/transition/maximum twice per week;
   maintenance once per week, with at least two days between sessions. Readiness
   applies only to sessions scheduled today, not tomorrow's sessions, and never
@@ -50,10 +62,34 @@ Summarize and assess:
   working assumption and add one sentence that tagging sessions or letting the
   coach plan strength enables phase tracking. This is not a warning.
 
+**Running**
+- Running is in use when `week_summary.running` is present and not null or
+  `week_summary.run_sessions` > 0. Otherwise skip this block and do not mention
+  running anywhere in the analysis.
+- Report `week_summary.running.status` in plain words and the trend from
+  `runs_per_7d_last_6` and `run_minutes_per_7d_last_6` when available.
+- For each run in the window, report whether it is easy or hard, its
+  `hard_session_reason`, and `run_status_before` when available. Distinguish
+  an easy `returning_run` that is hard for spacing from a hard-intensity run.
+  Flag an intensity run during `returning` or `building` as premature (see
+  `interpretation-rules.md`, Running).
+- Assess placement relative to key rides and, when strength is in use, strength,
+  including runs on the same day as, the day before, or the day after a hard
+  ride.
+- If any run has `load_source` equal to `"hr"`, say once that its load is
+  heart-rate based and under-reads short intervals.
+- Do not comment on missing threshold pace, decoupling, DFA a1, W', power data,
+  or fueling for runs, and do not mention run settings; the data quality check
+  reports gaps.
+- Give one recommendation for running in the coming week: frequency and easy
+  versus hard only. Do not prescribe run workouts; runs are not planned yet.
+
 **Fueling**
 - Average carb intake per hour on rides
 - Critical ride sessions with insufficient fueling
 - Relationship between ride fueling and performance drops
+- Runs carry no fueling data; assess fueling for rides only and do not discuss
+  missing fueling for runs.
 
 **Limiter**
 - What is the primary performance limiter this week?
