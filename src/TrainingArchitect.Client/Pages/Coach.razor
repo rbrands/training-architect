@@ -1070,10 +1070,10 @@
                                                                         }
                                                                     </tr>
                                                                     <tr>
-                                                                        <th scope="row">Load (TSS)</th>
+                                                                        <th scope="row">Ride load (TSS)</th>
                                                                         @foreach (var week in TrainingLoadHistoryTrend)
                                                                         {
-                                                                            <td>@FormatOverviewMetricValue(week.TotalTrainingLoad)</td>
+                                                                            <td>@FormatOverviewMetricValue(week.RideLoad)</td>
                                                                         }
                                                                     </tr>
                                                                     <tr>
@@ -1380,7 +1380,7 @@
         double? Ctl,
         double? Atl,
         double? FormPercentDisplay,
-        double? TotalTrainingLoad,
+        double? RideLoad,
         double? WeeklyLoadTarget,
         double? AchievementPct);
 
@@ -1415,7 +1415,7 @@
                 GetDoubleProperty(entry, "ctl"),
                 GetDoubleProperty(entry, "atl"),
                 GetDoubleProperty(entry, "form_percent_display"),
-                GetDoubleProperty(entry, "total_training_load"),
+                GetRideLoadOrTotal(entry),
                 GetDoubleProperty(entry, "weekly_load_target"),
                 GetDoubleProperty(entry, "achievement_pct")));
         }
@@ -1791,7 +1791,7 @@
             foreach (var entry in history.Value.EnumerateArray().TakeLast(4))
             {
                 if (!TryGetDateProperty(entry, "week_starting", out var weekStarting)
-                    || !TryGetDoubleProperty(entry, "total_training_load", out var actualLoad))
+                    || GetRideLoadOrTotal(entry) is not { } actualLoad)
                 {
                     continue;
                 }
@@ -1815,11 +1815,7 @@
         if (weekSummary is not null
             && TryGetDateProperty(root.Value, "week_starting", out var currentWeekStarting))
         {
-            // weekly_load_target is a Ride target and history weeks are Ride-only, so prefer ride_load.
-            // Older datasets have only the aggregate total_training_load.
-            var actualLoad = GetDoubleProperty(weekSummary.Value, "ride_load")
-                ?? GetDoubleProperty(weekSummary.Value, "total_training_load")
-                ?? 0;
+            var actualLoad = GetRideLoadOrTotal(weekSummary.Value) ?? 0;
             var targetLoad = FindNumericProperty(weekSummary.Value, "weekly_load_target");
             double? achievementPercent = targetLoad is > 0
                 ? actualLoad / targetLoad.Value * 100
@@ -1883,6 +1879,9 @@
             ? value
             : null;
     }
+
+    private static double? GetRideLoadOrTotal(JsonElement parent) =>
+        GetDoubleProperty(parent, "ride_load") ?? GetDoubleProperty(parent, "total_training_load");
 
     private static void AddSnapshotItem(ICollection<MetricsSnapshot.MetricSnapshotItem> items, JsonElement? parent, string propertyName, string label)
     {

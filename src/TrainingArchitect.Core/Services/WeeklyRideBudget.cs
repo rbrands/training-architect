@@ -44,7 +44,7 @@ public sealed record WeeklyRideBudget(
             }
             else if (summary?["ride_load"] is null)
             {
-                // Older datasets have only the aggregate load, as used by check_plan_tss.
+                // Legacy fallback for datasets lacking ride_load and usable dated activities; current servers send ride_load.
                 completedTss ??= ReadNumber(summary, "total_training_load");
             }
         }
