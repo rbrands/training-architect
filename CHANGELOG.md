@@ -16,6 +16,7 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 - Weekly and individual activity assessments now account for running, cross-sport hard-session spacing, and Ride-only load targets.
+- Weekly and individual activity assessments use concise, localized athlete-facing language instead of internal data fields and coaching rules.
 
 ## [1.13.3] - 2026-11-28
 

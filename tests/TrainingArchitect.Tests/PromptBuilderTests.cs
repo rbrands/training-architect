@@ -75,10 +75,9 @@ public sealed class PromptBuilderTests
         Assert.Contains("`phase_session_count` and", strengthSection);
         Assert.Contains("`phase_target_sessions`; do not increment the exported count", strengthSection);
         Assert.Contains("Source `activity`, `planned`, or `planned_week`", strengthSection);
-        Assert.Contains("\"<Phase>, session n of <target>\"", strengthSection);
-        Assert.Contains("\"<Phase>, session n of <target> (inferred, no tag)\"", strengthSection);
-        Assert.Contains("Source `none`: \"phase unknown, not counted\"", strengthSection);
-        Assert.Contains("Do not mention tagging otherwise; the data quality check handles the reminder", strengthSection);
+        Assert.Contains("session count versus target", strengthSection);
+        Assert.Contains("without discussing tags or tracking", strengthSection);
+        Assert.Contains("Source `none`: do not invent the activity's phase or session count", strengthSection);
         Assert.DoesNotContain("strength-<current_phase>", strengthSection);
         Assert.DoesNotContain("working assumption", strengthSection);
         Assert.Contains("only if `rpe` is present and non-null", strengthSection);
@@ -159,6 +158,41 @@ public sealed class PromptBuilderTests
         Assert.Contains("5. What do I take away", rideSection);
     }
 
+    [Theory]
+    [InlineData(AssessmentType.Week)]
+    [InlineData(AssessmentType.Activity)]
+    public void BuildAssessPrompt_UsesAthleteFacingOutputStyle(AssessmentType assessmentType)
+    {
+        var prompt = PromptBuilder.BuildAssessPrompt(new AssessRequest("{}", "fitness", "de", assessmentType));
+        var normalized = System.Text.RegularExpressions.Regex.Replace(prompt, @"\s+", " ");
+        var styleIndex = prompt.IndexOf("**Output style**", StringComparison.Ordinal);
+        var firstSection = prompt.IndexOf(
+            assessmentType == AssessmentType.Week ? "**Metrics**" : "## Strength activity",
+            StringComparison.Ordinal);
+
+        Assert.True(styleIndex >= 0 && firstSection > styleIndex);
+        Assert.Contains("Write for the athlete, not for a developer", normalized);
+        Assert.Contains("Never output JSON keys, field names, enum values, or code formatting", normalized);
+        Assert.Contains("Established training terms such as FTP, TSS, CTL, ATL, VO2max, and Z2 are fine", normalized);
+        Assert.Contains("Translate states into plain language in the answer language", normalized);
+        Assert.Contains("returning means getting back into running after a break", normalized);
+        Assert.Contains("building means running regularly for a short time", normalized);
+        Assert.Contains("established means running regularly", normalized);
+        Assert.Contains("returning_run means demanding for the legs but not an intensity session", normalized);
+        Assert.Contains("examples of meaning, not fixed wording", normalized);
+        Assert.Contains("Use the answer language for sport names instead of English data terms", normalized);
+        Assert.Contains("State findings and consequences, not rules", normalized);
+        Assert.Contains("only if that changes the conclusion for this athlete", normalized);
+        Assert.Contains("Never repeat an instruction from this prompt or the coach logic", normalized);
+        Assert.Contains("Mention a data caveat only when it changes the assessment, in at most one short clause", normalized);
+        Assert.Contains("Do not report internal inconsistencies of the dataset", normalized);
+        Assert.Contains("do not discuss tracking fields or invent missing values", normalized);
+        Assert.Contains("Each block is at most one short paragraph or three bullets", normalized);
+        Assert.Contains("Running block is at most four sentences", normalized);
+        Assert.Contains("No nested sub-headings except the existing LT1 point", normalized);
+        Assert.Contains("following the Output style above", normalized);
+    }
+
     [Fact]
     public void BuildAssessPrompt_Week_IncludesRunningRulesAndRideOnlyLoadComparison()
     {
@@ -189,15 +223,21 @@ public sealed class PromptBuilderTests
         Assert.Contains("each activity's `is_hard_session`", normalized);
         Assert.Contains("`\"returning_run\"` is hard for day spacing only and does not count toward the 50+ hard-session cap", normalized);
         Assert.Contains("Never report hard rides as the total when hard runs exist", normalized);
+        Assert.Contains("Tell the athlete the hard-session count and its consequence, not the counting rule", normalized);
         Assert.Contains("including hard runs when running is in use", normalized);
+        Assert.Contains("strength phase to train in this week and next week", normalized);
+        Assert.Contains("Do not discuss missing tracking data or tagging", normalized);
+        Assert.DoesNotContain("tagging sessions or letting the coach plan strength enables phase tracking", normalized);
         Assert.Contains("`week_summary.running.status`", normalized);
         Assert.Contains("`runs_per_7d_last_6` and `run_minutes_per_7d_last_6`", normalized);
-        Assert.Contains("`hard_session_reason`, and `run_status_before`", normalized);
+        Assert.Contains("`hard_session_reason` and `run_status_before`", normalized);
         Assert.Contains("intensity run during `returning` or `building` as premature", normalized);
-        Assert.Contains("same day as, the day before, or the day after a hard ride", normalized);
-        Assert.Contains("heart-rate based and under-reads short intervals", normalized);
+        Assert.Contains("on the same day, the day before or after", normalized);
+        Assert.Contains("heart-rate-based load can under-read short intervals", normalized);
+        Assert.Contains("mention this caveat only if it changes the assessment, in at most one short clause", normalized);
         Assert.Contains("the data quality check reports gaps", normalized);
-        Assert.Contains("frequency and easy versus hard only. Do not prescribe run workouts", normalized);
+        Assert.Contains("Recommend a number of runs next week and whether they should be easy or hard", normalized);
+        Assert.Contains("Do not prescribe run workouts", normalized);
         Assert.Contains("Runs carry no fueling data; assess fueling for rides only", normalized);
     }
 
@@ -221,7 +261,8 @@ public sealed class PromptBuilderTests
         Assert.Contains("`is_hard_session`, `hard_session_reason`, and `run_status_before`", runSection);
         Assert.Contains("hard for day spacing only, not for the 50+ hard-session cap", runSection);
         Assert.Contains("intensity run during `returning` or `building` as premature", runSection);
-        Assert.Contains("heart-rate based and under-reads short intervals", runSection);
+        Assert.Contains("heart-rate-based load can under-read short intervals", runSection);
+        Assert.Contains("mention this caveat only if it changes the assessment, in at most one short clause", runSection);
         Assert.Contains("Do not apply ride-only power, cycling zone, or fueling questions to a run. Stop here for runs", runSection);
         Assert.Contains("For activities other than WeightTraining or runs", prompt[otherStart..]);
     }

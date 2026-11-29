@@ -1,6 +1,30 @@
 Analyse ONLY the most recent activity in the data. Use summaries and planned
 workouts as context, not as additional activities to assess.
 
+**Output style**
+- Write for the athlete, not for a developer. Never output JSON keys, field
+  names, enum values, or code formatting. Established training terms such as
+  FTP, TSS, CTL, ATL, VO2max, and Z2 are fine.
+- Translate states into plain language in the answer language. For example,
+  returning means getting back into running after a break; building means
+  running regularly for a short time; established means running regularly;
+  returning_run means demanding for the legs but not an intensity session.
+  These are examples of meaning, not fixed wording.
+- Use the answer language for sport names instead of English data terms.
+- State findings and consequences, not rules: apply the rule and give the result
+  (for example, four hard sessions, two too many). Explain how a rule counts
+  or excludes sessions only if that changes the conclusion for this athlete.
+- Never repeat an instruction from this prompt or the coach logic as a statement
+  in the answer.
+- Mention a data caveat only when it changes the assessment, in at most one
+  short clause.
+- Do not report internal inconsistencies of the dataset. For strength, state
+  the phase to train in this week and next week and the session count, when
+  available; do not discuss tracking fields or invent missing values.
+- Each block is at most one short paragraph or three bullets; the Running block
+  is at most four sentences. No nested sub-headings except the existing LT1
+  point.
+
 ## Strength activity
 
 If the most recent activity has `type: "WeightTraining"`, answer ONLY in this
@@ -21,11 +45,12 @@ a) Classification: use `strength_phase` and `strength_phase_source` from the
    latest entry in `activities[]`, not the summary's `current_phase` or the
    presence of tags. Use `week_summary.strength` for `phase_session_count` and
    `phase_target_sessions`; do not increment the exported count.
-   - Source `activity`, `planned`, or `planned_week`:
-     "<Phase>, session n of <target>".
-   - Source `inferred`: "<Phase>, session n of <target> (inferred, no tag)".
-   - Source `none`: "phase unknown, not counted".
-   Do not mention tagging otherwise; the data quality check handles the reminder.
+   - Source `activity`, `planned`, or `planned_week`: state the phase and
+     session count versus target.
+   - Source `inferred`: state the inferred phase and session count versus target
+     without discussing tags or tracking.
+   - Source `none`: do not invent the activity's phase or session count.
+   State the phases to train in this week and next week when available.
 b) RPE and duration: one sentence, only if `rpe` is present and non-null.
    Never ask for missing RPE.
 c) Next 48-72 hours: check `planned_workouts` for concrete conflicts, especially
@@ -57,8 +82,9 @@ during `returning` or `building` as premature.
 
 Assess placement relative to key rides and strength, including a run on the same
 day as, the day before, or the day after a hard ride. If `load_source` is
-`"hr"`, explain that run load is heart-rate based and under-reads short
-intervals. Use CTL/ATL/form and their deltas only as overall context since the
+`"hr"`, heart-rate-based load can under-read short intervals; mention this
+caveat only if it changes the assessment, in at most one short clause.
+Use CTL/ATL/form and their deltas only as overall context since the
 previous exported activity, including rest-day decay, not as the effect of this
 run alone. Give a brief recovery takeaway for the next 48-72 hours without
 prescribing a run workout.
@@ -87,6 +113,7 @@ For activities other than WeightTraining or runs, answer the following questions
    alone.
 5. What do I take away for the next 48–72 hours (recovery, next session)?
 
-Keep the response structured and focused on the essentials.
+Keep the response structured and focused on the essentials, following the
+Output style above.
 
 {{athlete_data}}

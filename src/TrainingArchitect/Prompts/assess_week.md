@@ -1,6 +1,30 @@
 Analyze the current metrics, including wellness data if available, and the
 training week.
 
+**Output style**
+- Write for the athlete, not for a developer. Never output JSON keys, field
+  names, enum values, or code formatting. Established training terms such as
+  FTP, TSS, CTL, ATL, VO2max, and Z2 are fine.
+- Translate states into plain language in the answer language. For example,
+  returning means getting back into running after a break; building means
+  running regularly for a short time; established means running regularly;
+  returning_run means demanding for the legs but not an intensity session.
+  These are examples of meaning, not fixed wording.
+- Use the answer language for sport names instead of English data terms.
+- State findings and consequences, not rules: apply the rule and give the result
+  (for example, four hard sessions, two too many). Explain how a rule counts
+  or excludes sessions only if that changes the conclusion for this athlete.
+- Never repeat an instruction from this prompt or the coach logic as a statement
+  in the answer.
+- Mention a data caveat only when it changes the assessment, in at most one
+  short clause.
+- Do not report internal inconsistencies of the dataset. For strength, state
+  the phase to train in this week and next week and the session count, when
+  available; do not discuss tracking fields or invent missing values.
+- Each block is at most one short paragraph or three bullets; the Running block
+  is at most four sentences. No nested sub-headings except the existing LT1
+  point.
+
 Please cover the following points:
 
 **Metrics**
@@ -27,11 +51,12 @@ Summarize and assess:
 - Which key ride sessions were completed?
 - How was ride intensity distribution (Zone 1-2 vs. Zone 4-6)? Do not include
   runs or `WeightTraining` in ride zones or intensity distribution.
-- Count hard sessions across rides and, when running is in use, runs using
-  each activity's `is_hard_session`. A run with `hard_session_reason` equal
-  to `"returning_run"` is hard for day spacing only and does not count toward
-  the 50+ hard-session cap (see `decision-process.md`, Hard-session cap).
-  Never report hard rides as the total when hard runs exist.
+- Tell the athlete the hard-session count and its consequence, not the counting
+  rule. Internally, count rides and, when running is in use, runs using each
+  activity's `is_hard_session`. A run with `hard_session_reason` equal to
+  `"returning_run"` is hard for day spacing only and does not count toward the
+  50+ hard-session cap (see `decision-process.md`, Hard-session cap). Never
+  report hard rides as the total when hard runs exist.
 - Is an important training stimulus missing?
 - If `week_summary.aerobic_threshold_estimate` is present, report
   `power_at_0_75` and `hr_at_0_75`, with `rides_used` and
@@ -50,39 +75,43 @@ Summarize and assess:
   `untagged_sessions_last_16_weeks` is greater than 0. An explicit athlete
   request for strength also makes it in use. If neither condition applies, skip
   this block and do not mention strength in the analysis.
-- Report the current phase and session count versus the phase target, sessions
-  this week versus the phase frequency rule, and placement relative to key
-  sessions, including hard runs when running is in use.
-- Weekly strength frequency (D2): adaptation/transition/maximum twice per week;
+- Tell the athlete the strength phase to train in this week and next week,
+  session count versus the phase target, and how this week's sessions fit
+  around key sessions, including hard runs when running is in use. Use
+  `phase_current_week` and `phase_next_week` when available; use `current_phase`
+  for this week if needed. Do not invent a next-week phase when unavailable.
+- Internal guidance for assessment, not text to repeat: weekly strength
+  frequency (D2) is adaptation/transition/maximum twice per week;
   maintenance once per week, with at least two days between sessions. Readiness
   applies only to sessions scheduled today, not tomorrow's sessions, and never
   reduces the weekly strength frequency. For any session scheduled tomorrow,
   include one sentence advising a readiness re-check in the morning.
-- If strength is in use and `current_phase` is null, name adaptation as a
-  working assumption and add one sentence that tagging sessions or letting the
-  coach plan strength enables phase tracking. This is not a warning.
+- If strength is in use and both `phase_current_week` and `current_phase` are
+  unavailable, use adaptation as a working assumption for this week. Do not
+  discuss missing tracking data or tagging.
 
 **Running**
 - Running is in use when `week_summary.running` is present and not null or
   `week_summary.run_sessions` > 0. Otherwise skip this block and do not mention
   running anywhere in the analysis.
-- Report `week_summary.running.status` in plain words and the trend from
+- Tell the athlete where they stand with running and how their running
+  frequency and minutes have developed, using `week_summary.running.status`,
   `runs_per_7d_last_6` and `run_minutes_per_7d_last_6` when available.
-- For each run in the window, report whether it is easy or hard, its
-  `hard_session_reason`, and `run_status_before` when available. Distinguish
-  an easy `returning_run` that is hard for spacing from a hard-intensity run.
-  Flag an intensity run during `returning` or `building` as premature (see
-  `interpretation-rules.md`, Running).
-- Assess placement relative to key rides and, when strength is in use, strength,
-  including runs on the same day as, the day before, or the day after a hard
-  ride.
-- If any run has `load_source` equal to `"hr"`, say once that its load is
-  heart-rate based and under-reads short intervals.
+- Identify which runs in the window were easy or hard and whether a hard run
+  came too early. Assess how they were placed relative to hard rides and, when
+  strength is in use, strength: on the same day, the day before or after.
+- Recommend a number of runs next week and whether they should be easy or hard.
+  Do not prescribe run workouts; runs are not planned yet.
+- Internal guidance, not text to repeat: use `hard_session_reason` and
+  `run_status_before` when available. An easy `returning_run` is hard for
+  spacing, not necessarily hard intensity. Flag an intensity run during
+  `returning` or `building` as premature (see `interpretation-rules.md`,
+  Running). If a run's `load_source` is `"hr"`, heart-rate-based load can
+  under-read short intervals; mention this caveat only if it changes the
+  assessment, in at most one short clause.
 - Do not comment on missing threshold pace, decoupling, DFA a1, W', power data,
   or fueling for runs, and do not mention run settings; the data quality check
-  reports gaps.
-- Give one recommendation for running in the coming week: frequency and easy
-  versus hard only. Do not prescribe run workouts; runs are not planned yet.
+  reports gaps. This is internal guidance, not text to repeat.
 
 **Fueling**
 - Average carb intake per hour on rides
@@ -96,6 +125,7 @@ Summarize and assess:
 - Does the limiter match the current season phase (base, peak, race)?
 - Recommendation for focus areas in the coming week
 
-Provide a clear summary with actionable recommendations.
+Provide a clear summary with actionable recommendations, following the Output
+style above.
 
 {{athlete_data}}
