@@ -1815,7 +1815,11 @@
         if (weekSummary is not null
             && TryGetDateProperty(root.Value, "week_starting", out var currentWeekStarting))
         {
-            var actualLoad = GetDoubleProperty(weekSummary.Value, "total_training_load") ?? 0;
+            // weekly_load_target is a Ride target and history weeks are Ride-only, so prefer ride_load.
+            // Older datasets have only the aggregate total_training_load.
+            var actualLoad = GetDoubleProperty(weekSummary.Value, "ride_load")
+                ?? GetDoubleProperty(weekSummary.Value, "total_training_load")
+                ?? 0;
             var targetLoad = FindNumericProperty(weekSummary.Value, "weekly_load_target");
             double? achievementPercent = targetLoad is > 0
                 ? actualLoad / targetLoad.Value * 100

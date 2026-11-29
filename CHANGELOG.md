@@ -6,6 +6,11 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.13.4] - 2026-11-29
+
+### Fixed
+- The current week in the weekly training load chart compares `week_summary.ride_load` with the Ride target `weekly_load_target`, matching the Ride-only history weeks. Run load no longer inflates the current week's load and achievement. Datasets without `ride_load` still use `total_training_load`.
+
 ## [1.13.3] - 2026-11-28
 
 ### Added

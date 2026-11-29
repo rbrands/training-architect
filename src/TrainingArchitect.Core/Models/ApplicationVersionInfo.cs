@@ -19,5 +19,5 @@ public static class ApplicationVersionInfo
     /// <summary>
     /// Current release shown in the client UI and aligned with CHANGELOG.md.
     /// </summary>
-    public static readonly ApplicationVersion Current = new("1.13.3", new DateOnly(2026, 11, 28));
+    public static readonly ApplicationVersion Current = new("1.13.4", new DateOnly(2026, 11, 29));
 }
