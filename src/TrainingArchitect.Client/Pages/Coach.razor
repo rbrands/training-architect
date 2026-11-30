@@ -1459,10 +1459,7 @@
 
     private static string SerializePretty<TValue>(TValue value)
     {
-        return JsonSerializer.Serialize(value, new JsonSerializerOptions
-        {
-            WriteIndented = true
-        });
+        return JsonSerializer.Serialize(value, HumanReadableJson.Options);
     }
 
     private bool IsOverviewSectionOpen(JsonOverviewSection section)
@@ -2285,19 +2282,7 @@
     {
         get
         {
-            var json = EffectiveWeekDataJson;
-            try
-            {
-                using var document = JsonDocument.Parse(json);
-                return JsonSerializer.Serialize(document.RootElement, new JsonSerializerOptions
-                {
-                    WriteIndented = true
-                });
-            }
-            catch (JsonException)
-            {
-                return json;
-            }
+            return FormatJsonForDisplay(EffectiveWeekDataJson);
         }
     }
 
@@ -2311,18 +2296,20 @@
                 return "{}";
             }
 
-            try
-            {
-                using var document = JsonDocument.Parse(raw);
-                return JsonSerializer.Serialize(document.RootElement, new JsonSerializerOptions
-                {
-                    WriteIndented = true
-                });
-            }
-            catch (JsonException)
-            {
-                return raw;
-            }
+            return FormatJsonForDisplay(raw);
+        }
+    }
+
+    private static string FormatJsonForDisplay(string json)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            return SerializePretty(document.RootElement);
+        }
+        catch (JsonException)
+        {
+            return json;
         }
     }
 
@@ -3018,7 +3005,8 @@
         using var stream = new MemoryStream();
         using var writer = new Utf8JsonWriter(stream, new JsonWriterOptions
         {
-            Indented = true
+            Indented = HumanReadableJson.Options.WriteIndented,
+            Encoder = HumanReadableJson.Options.Encoder
         });
 
         writer.WriteStartObject();
@@ -3606,10 +3594,7 @@
         try
         {
             using var document = JsonDocument.Parse(json);
-            var formattedJson = JsonSerializer.Serialize(document.RootElement, new JsonSerializerOptions
-            {
-                WriteIndented = true
-            });
+            var formattedJson = SerializePretty(document.RootElement);
 
             return new MarkupString(RenderJsonWithLineNumbers(formattedJson, includeLineNumbers));
         }
@@ -3708,7 +3693,7 @@
 
         try
         {
-            await JS.InvokeVoidAsync("trainingArchitect.copyText", _planUploadJson);
+            await JS.InvokeVoidAsync("trainingArchitect.copyText", FormatJsonForDisplay(_planUploadJson));
             _planCopyFeedback = "Copied";
         }
         catch
@@ -3735,7 +3720,7 @@
 
         try
         {
-            await JS.InvokeVoidAsync("trainingArchitect.copyText", _planRequestJson);
+            await JS.InvokeVoidAsync("trainingArchitect.copyText", FormatJsonForDisplay(_planRequestJson));
             _planRequestCopyFeedback = "Copied";
         }
         catch

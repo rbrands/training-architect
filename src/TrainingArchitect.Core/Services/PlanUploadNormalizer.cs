@@ -27,7 +27,7 @@ public static partial class PlanUploadNormalizer
 
         if (root["workouts"] is not JsonArray workouts)
         {
-            return root.ToJsonString();
+            return root.ToJsonString(HumanReadableJson.CompactOptions);
         }
 
         IReadOnlyList<JsonObject> anchors = request is null
@@ -94,7 +94,7 @@ public static partial class PlanUploadNormalizer
             }
         }
 
-        return root.ToJsonString();
+        return root.ToJsonString(HumanReadableJson.CompactOptions);
     }
 
     internal static bool TryGetStepTotals(JsonArray steps, out double totalSeconds, out double? totalTss)

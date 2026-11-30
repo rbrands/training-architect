@@ -28,6 +28,6 @@ public static class PlannedWorkoutOverrideApplier
             week["planned_workouts"] = new JsonArray();
         }
 
-        return root.ToJsonString();
+        return root.ToJsonString(HumanReadableJson.CompactOptions);
     }
 }

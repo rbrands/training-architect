@@ -6,6 +6,10 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.13.5] - 2026-11-30
+
+### Fixed
+- JSON views, copies, and rewritten coaching inputs preserve readable special characters and non-ASCII text.
 
 ## [1.13.4] - 2026-11-29
 

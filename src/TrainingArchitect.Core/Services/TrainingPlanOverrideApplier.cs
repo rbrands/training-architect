@@ -84,7 +84,7 @@ public static class TrainingPlanOverrideApplier
             entry["week_type"] = weekType;
         }
 
-        return root.ToJsonString();
+        return root.ToJsonString(HumanReadableJson.CompactOptions);
     }
 
     private static JsonObject? ReadRoot(string? json)
