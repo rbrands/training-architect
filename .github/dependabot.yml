@@ -14,6 +14,10 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+    groups:
+      dependency-updates:
+        patterns: ["*"]
+        group-by: dependency-name
 
   - package-ecosystem: "github-actions"
     directory: "/"
