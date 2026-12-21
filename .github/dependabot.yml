@@ -1,7 +1,12 @@
 version: 2
 updates:
   - package-ecosystem: "nuget"
-    directory: "/"
+directories:
+      - "/src/TrainingArchitect.Client"
+      - "/src/TrainingArchitect.Core"
+      - "/src/TrainingArchitect.Infrastructure"
+      - "/src/TrainingArchitect"
+      - "/tests/TrainingArchitect.Tests"
     schedule:
       interval: "weekly"
       day: "monday"
