@@ -22,7 +22,7 @@
     <PackageReference Include="Syncfusion.Blazor.CircularGauge" Version="34.2.9" />
     <PackageReference Include="Syncfusion.Blazor.Grid" Version="34.2.9" />
     <PackageReference Include="Syncfusion.Blazor.RichTextEditor" Version="34.2.9" />
-    <PackageReference Include="Syncfusion.Blazor.Themes" Version="34.2.9" />
+    <PackageReference Include="Syncfusion.Blazor.Themes" Version="36.1.28" />
   </ItemGroup>
 
 </Project>
