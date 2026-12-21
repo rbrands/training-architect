@@ -21,7 +21,7 @@
     <PackageReference Include="Microsoft.Identity.Web.UI" Version="4.*" />
     <PackageReference Include="Markdig" Version="1.6.0" />
     <PackageReference Include="Azure.Storage.Blobs" Version="12.*" />
-    <PackageReference Include="Azure.AI.Extensions.OpenAI" Version="1.*" />
+    <PackageReference Include="Azure.AI.Extensions.OpenAI" Version="3.*" />
     <PackageReference Include="Azure.AI.Projects" Version="2.*" />
     <PackageReference Include="Azure.Extensions.AspNetCore.Configuration.Secrets" Version="1.*" />
     <PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="3.*" />
