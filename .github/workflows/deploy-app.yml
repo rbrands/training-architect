@@ -1,4 +1,4 @@
-﻿# Required GitHub Secrets:
+# Required GitHub Secrets:
 # AZURE_CLIENT_ID            - App ID of the GitHub deployment service principal
 # TENANT_ID                  - Entra ID Tenant ID
 # AZURE_SUBSCRIPTION_ID      - Azure Subscription ID
@@ -54,7 +54,7 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Set target slot
       id: slot
