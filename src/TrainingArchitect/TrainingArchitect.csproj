@@ -29,7 +29,7 @@
     <PackageReference Include="ModelContextProtocol.Core" Version="2.4.0" />
     <PackageReference Include="Syncfusion.Blazor.Grid" Version="34.2.9" />
     <PackageReference Include="Syncfusion.Blazor.RichTextEditor" Version="34.2.9" />
-    <PackageReference Include="Syncfusion.Blazor.Themes" Version="34.2.9" />
+    <PackageReference Include="Syncfusion.Blazor.Themes" Version="36.1.28" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="8.1.4" />
   </ItemGroup>
 
