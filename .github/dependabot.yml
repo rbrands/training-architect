@@ -12,8 +12,6 @@ updates:
       day: "monday"
     open-pull-requests-limit: 10
     ignore:
-      - dependency-name: "Syncfusion.Blazor.*"
-        versions: [">=35.0.0"]
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
     groups:
