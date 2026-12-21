@@ -11,9 +11,11 @@ updates:
       interval: "weekly"
       day: "monday"
     open-pull-requests-limit: 10
-    ignore:
+    allow:
       - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
+        update-types:
+          - "version-update:semver-patch"
+          - "version-update:semver-minor"
     groups:
       dependency-updates:
         patterns: ["*"]
@@ -25,6 +27,8 @@ updates:
       interval: "weekly"
       day: "monday"
     open-pull-requests-limit: 10
-    ignore:
+    allow:
       - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
+        update-types:
+          - "version-update:semver-patch"
+          - "version-update:semver-minor"
