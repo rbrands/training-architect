@@ -1,4 +1,4 @@
-﻿# Required GitHub Secrets:
+# Required GitHub Secrets:
 # AZURE_CLIENT_ID            - App ID of the GitHub deployment service principal
 # TENANT_ID                  - Entra ID Tenant ID
 # AZURE_SUBSCRIPTION_ID      - Azure Subscription ID
@@ -91,7 +91,7 @@ jobs:
 
     - name: Check if App Service exists
       id: check_app
-      uses: azure/cli@v2
+      uses: azure/cli@v3
       with:
         azcliversion: latest
         inlineScript: |

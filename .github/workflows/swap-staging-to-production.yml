@@ -79,7 +79,7 @@ jobs:
           }
 
       - name: Swap staging -> production
-        uses: azure/cli@v2
+        uses: azure/cli@v3
         with:
           azcliversion: latest
           inlineScript: |
