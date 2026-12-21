@@ -19,7 +19,6 @@ updates:
     groups:
       dependency-updates:
         patterns: ["*"]
-        group-by: dependency-name
 
   - package-ecosystem: "github-actions"
     directory: "/"
