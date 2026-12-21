@@ -1,4 +1,4 @@
-﻿# Required GitHub Secrets:
+# Required GitHub Secrets:
 # AZURE_CLIENT_ID            - App ID of the GitHub deployment service principal
 # TENANT_ID                  - Entra ID Tenant ID
 # AZURE_SUBSCRIPTION_ID      - Azure Subscription ID
@@ -69,7 +69,7 @@ jobs:
         fi
 
     - name: Setup .NET ${{ env.DOTNET_VERSION }}
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
         dotnet-version: ${{ env.DOTNET_VERSION }}
 
