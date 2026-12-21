@@ -6,7 +6,7 @@
 .DESCRIPTION
     Reads config.ps1 (not committed) and applies values to:
       -Secrets  dotnet user-secrets for local development
-      -GitHub   GitHub repository secrets via gh CLI
+      -GitHub   GitHub Actions and Dependabot repository secrets via gh CLI
       -Bicep    Generates infra/main.local.bicepparam
       -KeyVault Sets Key Vault secrets via Azure CLI
       -All      All four targets
@@ -342,10 +342,10 @@ if ($Secrets -or $All) {
 }
 
 # ---------------------------------------------------------------------------
-# 2. GitHub Secrets via gh CLI
+# 2. GitHub Actions and Dependabot Secrets via gh CLI
 # ---------------------------------------------------------------------------
 if ($GitHub -or $All) {
-    Write-Host "Setting GitHub Secrets..." -ForegroundColor Yellow
+    Write-Host "Setting GitHub Actions Secrets..." -ForegroundColor Yellow
 
     gh secret set AZURE_CLIENT_ID          --body $config.AzureClientId
     gh secret set AZURE_SUBSCRIPTION_ID   --body $config.SubscriptionId
@@ -374,7 +374,14 @@ if ($GitHub -or $All) {
     gh secret set FOUNDRY_PROJECT_ENDPOINT --body $config.FoundryProjectEndpoint
     gh secret set FOUNDRY_PROJECT_AGENT_NAME --body $config.FoundryProjectAgentName
 
-    Write-Host "GitHub Secrets set." -ForegroundColor Green
+    Write-Host "Setting Dependabot deployment secrets..." -ForegroundColor Yellow
+    gh secret set AZURE_CLIENT_ID        --app dependabot --body $config.AzureClientId
+    gh secret set TENANT_ID              --app dependabot --body $config.TenantId
+    gh secret set AZURE_SUBSCRIPTION_ID  --app dependabot --body $config.SubscriptionId
+    gh secret set APP_NAME               --app dependabot --body $config.AppName
+    gh secret set APP_RESOURCE_GROUP     --app dependabot --body $config.AppResourceGroupName
+
+    Write-Host "GitHub Actions and Dependabot Secrets set." -ForegroundColor Green
 }
 
 # ---------------------------------------------------------------------------

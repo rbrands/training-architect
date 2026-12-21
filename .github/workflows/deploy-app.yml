@@ -6,6 +6,7 @@
 # AZURE_RESOURCE_GROUP       - Legacy alias for the app resource group
 # APP_NAME                   - Azure Web App name
 # AZURE_WEBAPP_NAME          - Legacy alias for the web app name
+# Dependabot PRs require the used values to also be configured as Dependabot secrets.
 # Note: OIDC Federated Credentials - no client secret needed
 
 name: Deploy Application
@@ -83,6 +84,8 @@ jobs:
       run: dotnet publish ${{ env.PROJECT_PATH }} --configuration Release --no-build --output ${{ env.PUBLISH_PATH }}
 
     - name: Azure Login (OIDC)
+      id: azure_login
+      if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
       uses: azure/login@v2
       with:
         client-id: ${{ secrets.AZURE_CLIENT_ID }}
@@ -91,6 +94,7 @@ jobs:
 
     - name: Check if App Service exists
       id: check_app
+      if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
       uses: azure/cli@v2
       with:
         azcliversion: latest
@@ -157,4 +161,4 @@ jobs:
 
     - name: Azure Logout
       run: az logout
-      if: always()
+      if: always() && steps.azure_login.outcome == 'success'

@@ -607,7 +607,8 @@ There is no `dev -> staging` swap in the standard flow.
 1. Create a Service Principal using `Create-ServicePrincipalForDeployment.ps1` (see step 2 in [Initial Setup](#initial-setup-once-per-project))
 2. Add a Federated Credential to the Service Principal:
    - **Issuer:** `https://token.actions.githubusercontent.com`
-   - **Subject:** `repo:{org}/{repo}:ref:refs/heads/main`
+   - **Subject for pushes/manual runs on main:** `repo:{org}/{repo}:ref:refs/heads/main`
+   - **Subject for PR deployments to dev:** `repo:{org}/{repo}:pull_request`
    - **Audiences:** `api://AzureADTokenExchange`
 
 See: https://docs.github.com/en/actions/concepts/security/openid-connect
@@ -621,7 +622,17 @@ Scripts for creating the service principal and configuring the federated credent
 
 ### Required GitHub Secrets
 
-All secrets are set automatically by `setup.ps1 -GitHub` (see [Initial Setup](#initial-setup-once-per-project), step 6). No manual configuration in the GitHub UI is needed.
+GitHub Actions secrets are set automatically by `setup.ps1 -GitHub` (see [Initial Setup](#initial-setup-once-per-project), step 6). The same command also configures the deployment values as Dependabot secrets for PR deployments. No manual configuration in the GitHub UI is needed.
+
+Dependabot receives only these deployment secrets:
+
+| Secret | Description |
+|---|---|
+| `AZURE_CLIENT_ID` | App ID of the deployment service principal |
+| `TENANT_ID` | Entra ID Tenant ID |
+| `AZURE_SUBSCRIPTION_ID` | Azure Subscription ID |
+| `APP_NAME` | Azure Web App name |
+| `APP_RESOURCE_GROUP` | Resource group name for the App Service |
 
 The following secrets are set:
 
