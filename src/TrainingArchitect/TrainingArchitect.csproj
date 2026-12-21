@@ -27,7 +27,7 @@
     <PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="3.*" />
     <PackageReference Include="ModelContextProtocol" Version="2.4.0" />
     <PackageReference Include="ModelContextProtocol.Core" Version="2.4.0" />
-    <PackageReference Include="Syncfusion.Blazor.Grid" Version="34.2.9" />
+    <PackageReference Include="Syncfusion.Blazor.Grid" Version="36.1.28" />
     <PackageReference Include="Syncfusion.Blazor.RichTextEditor" Version="34.2.9" />
     <PackageReference Include="Syncfusion.Blazor.Themes" Version="34.2.9" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="8.1.4" />
