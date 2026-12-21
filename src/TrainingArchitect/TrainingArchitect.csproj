@@ -30,7 +30,7 @@
     <PackageReference Include="Syncfusion.Blazor.Grid" Version="34.2.9" />
     <PackageReference Include="Syncfusion.Blazor.RichTextEditor" Version="34.2.9" />
     <PackageReference Include="Syncfusion.Blazor.Themes" Version="34.2.9" />
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="8.1.4" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>
