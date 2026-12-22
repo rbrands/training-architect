@@ -43,6 +43,7 @@ $config = @{
     # Used for: dotnet user-secrets (local)
     #            Key Vault secret (production)
     # NOT used for: GitHub Secrets or Bicep parameters
+    # Values may be literal strings or 1Password references such as "op://vault/item/field".
     SyncfusionLicenseKey = "__SYNCFUSION_LICENSE_KEY__"
 
     # Site

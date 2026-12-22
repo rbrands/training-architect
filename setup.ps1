@@ -85,6 +85,47 @@ if (-not (Test-Path $configPath)) {
 
 $project = Join-Path $PSScriptRoot 'src/TrainingArchitect/TrainingArchitect.csproj'
 
+function Resolve-ConfigValue {
+    param([string]$Key)
+
+    if (-not $config.ContainsKey($Key)) {
+        return $null
+    }
+
+    $value = [string]$config[$Key]
+    if ($value -notmatch '(?i)^op:') {
+        return $value
+    }
+    if ($value -notmatch '(?i)^op://') {
+        throw "Invalid 1Password reference for '$Key'. Use the op://vault/item/field format."
+    }
+    if (-not (Get-Command op -ErrorAction SilentlyContinue)) {
+        throw "1Password CLI (op) is required to resolve '$Key'. Install it and sign in before running setup."
+    }
+
+    $resolved = & op read --no-newline $value 2>$null
+    $exitCode = $LASTEXITCODE
+    if ($exitCode -ne 0) {
+        throw "Could not resolve the 1Password reference for '$Key'. Check 1Password CLI sign-in and reference access."
+    }
+
+    $resolvedValue = @($resolved) -join "`n"
+    if ([string]::IsNullOrWhiteSpace($resolvedValue)) {
+        throw "The 1Password reference for '$Key' resolved to an empty value."
+    }
+    return $resolvedValue
+}
+
+function Resolve-ConfigValues {
+    param([string[]]$Keys)
+
+    foreach ($key in $Keys | Select-Object -Unique) {
+        if ($config.ContainsKey($key)) {
+            $config[$key] = Resolve-ConfigValue $key
+        }
+    }
+}
+
 function Invoke-AgentCommand {
     param([string]$Command, [string[]]$Arguments)
 
@@ -98,7 +139,7 @@ function Invoke-AgentCommand {
 function Get-AgentConfigValue {
     param([string]$Key)
 
-    $value = [string]$config[$Key]
+    $value = [string](Resolve-ConfigValue $Key)
     if ([string]::IsNullOrWhiteSpace($value) -or $value.Contains('__')) {
         throw "Set $Key in config.ps1 before selecting this agent or target."
     }
@@ -271,6 +312,45 @@ function Get-AppInsightsConnectionString {
 
     return $connectionString.Trim()
 }
+
+$configKeysToResolve = @()
+if ($Secrets -or $All) {
+    $configKeysToResolve += @(
+        'SubscriptionId', 'CentralResourceGroupName', 'AppInsightsName',
+        'TenantId', 'ClientId', 'KeyVaultName', 'CertName', 'CosmosEndpointUri',
+        'CosmosDatabaseId', 'CosmosContainerName', 'StorageBlobEndpoint',
+        'SyncfusionLicenseKey', 'SiteUrl', 'Author', 'McpAthleteDataEndpoint',
+        'McpAthleteDataTimeoutSeconds', 'McpAthleteDataConnectionTimeoutSeconds',
+        'McpAthleteDataMaxRetryAttempts', 'FoundryProjectEndpoint', 'FoundryProjectAgentName'
+    )
+}
+if ($GitHub -or $All) {
+    $configKeysToResolve += @(
+        'AzureClientId', 'SubscriptionId', 'CentralResourceGroupName',
+        'AppResourceGroupName', 'AppName', 'PlanName', 'CosmosAccountName',
+        'CosmosDatabaseId', 'CosmosContainerName', 'KeyVaultName', 'CertName',
+        'ClientId', 'TenantId', 'StorageAccountName', 'AppInsightsName',
+        'FoundryAccountName', 'SiteUrl', 'Author', 'McpAthleteDataEndpoint',
+        'McpAthleteDataTimeoutSeconds', 'McpAthleteDataConnectionTimeoutSeconds',
+        'McpAthleteDataMaxRetryAttempts', 'FoundryProjectEndpoint',
+        'FoundryProjectAgentName'
+    )
+}
+if ($Bicep -or $All) {
+    $configKeysToResolve += @(
+        'CentralResourceGroupName', 'AppResourceGroupName', 'AppName', 'PlanName',
+        'CosmosAccountName', 'CosmosDatabaseId', 'CosmosContainerName',
+        'KeyVaultName', 'CertName', 'TenantId', 'ClientId', 'StorageAccountName',
+        'AppInsightsName', 'FoundryAccountName', 'SiteUrl', 'Author',
+        'McpAthleteDataEndpoint', 'McpAthleteDataTimeoutSeconds',
+        'McpAthleteDataConnectionTimeoutSeconds', 'McpAthleteDataMaxRetryAttempts',
+        'FoundryProjectEndpoint', 'FoundryProjectAgentName'
+    )
+}
+if ($KeyVault -or $All) {
+    $configKeysToResolve += @('SubscriptionId', 'KeyVaultName', 'SyncfusionLicenseKey')
+}
+Resolve-ConfigValues -Keys $configKeysToResolve
 
 # ---------------------------------------------------------------------------
 # 1. dotnet user-secrets
