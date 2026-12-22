@@ -423,6 +423,16 @@ McpAthleteDataMaxRetryAttempts = "2"
 
 Place these entries inside the existing `$config` hashtable. Local secrets setup checks that all three are non-empty before changing secrets and stops on a failed secret write instead of reporting success.
 
+#### 1Password references in `config.ps1`
+
+Any configuration value can use a 1Password secret reference, for example:
+
+```powershell
+SyncfusionLicenseKey = "op://Development/Training Architect/Syncfusion License Key"
+```
+
+When a selected setup target uses that value, `setup.ps1` resolves the reference with `op read` before passing the value to user-secrets, GitHub Secrets, Key Vault, or the generated Bicep parameter file. Install and sign in to the 1Password CLI (`op`) before running setup. References for unrelated targets are not read, and a failed resolution stops setup without printing the secret value.
+
 Minimum SEO-related config values in `config.ps1`:
 
 - `SiteUrl = "https://www.example.com"`
@@ -475,7 +485,7 @@ Only the `staging` slot's `FoundryProjectAgentName` value is changed. Before sel
 
 **Operational notes:** Updating app settings can restart the staging slot. Do not run the switcher concurrently with deployments or slot swaps. This is a temporary test selection: it stays with the slot during a swap, but an infrastructure deployment can reset it to the configured production agent. It does not promote an agent, change the project endpoint, or update GitHub Secrets. On a verification failure, inspect `-ShowAgent` and the slot settings before retrying or swapping; the script does not automatically roll back a completed write.
 
-Run the isolated switcher regression tests with `pwsh -NoProfile -File tests/scripts/AgentSwitch.Tests.ps1`. They use temporary configuration and simulated CLI commands, without accessing private configuration or Azure.
+Run the isolated switcher regression tests with `pwsh -NoProfile -File tests/scripts/AgentSwitch.Tests.ps1` and the 1Password reference tests with `pwsh -NoProfile -File tests/scripts/ConfigReferences.Tests.ps1`. They use temporary configuration and simulated CLI commands, without accessing private configuration or Azure.
 
 ### 6. CI/CD flow (after first push)
 
