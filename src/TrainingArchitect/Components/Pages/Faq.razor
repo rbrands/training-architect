@@ -31,7 +31,7 @@
         </div>
     </div>
 }
-else if (!_faq.HasQuestions && string.IsNullOrEmpty(_faq.IntroHtml))
+else if (_faq.IsEmpty)
 {
     <p class="text-secondary text-center py-5">No questions have been added yet.</p>
 }
@@ -67,6 +67,11 @@ else
                     </details>
                 }
             </section>
+        }
+
+        @if (!string.IsNullOrEmpty(_faq.FootnotesHtml))
+        {
+            <div class="faq-footnotes article-content text-secondary small">@((MarkupString)_faq.FootnotesHtml)</div>
         }
     </div>
 }

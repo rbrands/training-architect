@@ -15,6 +15,7 @@ public class FaqMarkdownParserTests
         Assert.Empty(faq.Groups);
         Assert.Equal(string.Empty, faq.IntroHtml);
         Assert.False(faq.HasQuestions);
+        Assert.True(faq.IsEmpty);
     }
 
     [Fact]
@@ -192,6 +193,30 @@ public class FaqMarkdownParserTests
 
         Assert.Equal("details", items[1].Id);
         Assert.Contains("<h4 id=\"details-2\">Details</h4>", items[0].AnswerHtml);
+    }
+
+    [Fact]
+    public void Parse_renders_footnotes_outside_of_answers()
+    {
+        const string markdown = """
+            ### First question
+
+            Answer with a note.[^1]
+
+            ### Second question
+
+            Other answer.
+
+            [^1]: The note.
+            """;
+
+        var faq = FaqMarkdownParser.Parse(markdown);
+        var items = faq.Groups[0].Items;
+
+        Assert.Contains("The note.", faq.FootnotesHtml);
+        Assert.DoesNotContain("The note.", items[0].AnswerHtml);
+        Assert.DoesNotContain("The note.", items[1].AnswerHtml);
+        Assert.False(faq.IsEmpty);
     }
 
     [Fact]

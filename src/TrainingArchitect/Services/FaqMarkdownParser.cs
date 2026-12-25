@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using Markdig;
+using Markdig.Extensions.Footnotes;
 using Markdig.Renderers;
 using Markdig.Renderers.Html;
 using Markdig.Syntax;
@@ -10,8 +11,13 @@ namespace TrainingArchitect.Services;
 /// <summary>A parsed FAQ page: optional introduction followed by groups of questions.</summary>
 /// <param name="IntroHtml">HTML rendered from content above the first heading; empty when absent.</param>
 /// <param name="Groups">The question groups in document order.</param>
-public sealed record FaqDocument(string IntroHtml, IReadOnlyList<FaqGroup> Groups)
+/// <param name="FootnotesHtml">HTML of the document-wide footnote list; empty when the source has no footnotes.</param>
+public sealed record FaqDocument(string IntroHtml, IReadOnlyList<FaqGroup> Groups, string FootnotesHtml)
 {
+    /// <summary>Gets a value indicating whether the document has no content to show at all.</summary>
+    public bool IsEmpty => Groups.Count == 0 && IntroHtml.Length == 0 && FootnotesHtml.Length == 0;
+
+
     /// <summary>Gets a value indicating whether the document contains at least one question.</summary>
     public bool HasQuestions => Groups.Any(group => group.Items.Count > 0);
 }
@@ -53,7 +59,7 @@ public static class FaqMarkdownParser
     {
         if (string.IsNullOrWhiteSpace(markdown))
         {
-            return new FaqDocument(string.Empty, []);
+            return new FaqDocument(string.Empty, [], string.Empty);
         }
 
         var document = Markdown.Parse(markdown, Pipeline);
@@ -61,6 +67,7 @@ public static class FaqMarkdownParser
         var headingIds = AssignUniqueIds(document, usedIds);
         var groups = new List<GroupBuilder>();
         var intro = new StringBuilder();
+        var footnotes = new StringBuilder();
         GroupBuilder? group = null;
         ItemBuilder? item = null;
 
@@ -88,6 +95,14 @@ public static class FaqMarkdownParser
                 continue;
             }
 
+            if (block is FootnoteGroup)
+            {
+                // Markdig collects all footnote definitions into one trailing block. It belongs to
+                // the whole page, not to the answer that happens to come last.
+                footnotes.Append(RenderBlock(block));
+                continue;
+            }
+
             var target = item?.Answer ?? group?.Intro ?? intro;
             target.Append(RenderBlock(block));
         }
@@ -100,7 +115,8 @@ public static class FaqMarkdownParser
                     g.TitleHtml,
                     g.Intro.ToString(),
                     g.Items.Select(i => new FaqItem(i.Id, i.QuestionHtml, i.Answer.ToString())).ToArray()))
-                .ToArray());
+                .ToArray(),
+            footnotes.ToString());
     }
 
     /// <summary>

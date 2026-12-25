@@ -35,6 +35,15 @@ public class FaqPageTests
         Assert.DoesNotContain("<details", html);
     }
 
+    [Fact]
+    public async Task Faq_page_shows_a_group_introduction_before_any_question_exists()
+    {
+        var html = await RenderAsync("## Planning\n\nQuestions follow soon.");
+
+        Assert.Contains("<p>Questions follow soon.</p>", html);
+        Assert.DoesNotContain("No questions have been added yet.", html);
+    }
+
     private static async Task<string> RenderAsync(string markdown)
     {
         var services = new ServiceCollection();

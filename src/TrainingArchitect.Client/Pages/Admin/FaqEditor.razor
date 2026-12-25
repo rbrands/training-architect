@@ -45,6 +45,7 @@ else
             <SfRichTextEditor EditorMode="EditorMode.Markdown"
                               Value="@_faq.Markdown"
                               ValueChanged="@(value => _faq.Markdown = value ?? string.Empty)"
+                              Readonly="@_saving"
                               Height="600px">
                 <RichTextEditorToolbarSettings Items="@_toolbarItems" />
             </SfRichTextEditor>
