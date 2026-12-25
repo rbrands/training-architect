@@ -174,6 +174,27 @@ public class FaqMarkdownParserTests
     }
 
     [Fact]
+    public void Parse_keeps_question_ids_unique_against_headings_inside_answers()
+    {
+        const string markdown = """
+            ### Why is a ride missing?
+
+            #### Details
+
+            Text.
+
+            ### Details
+
+            More text.
+            """;
+
+        var items = FaqMarkdownParser.Parse(markdown).Groups[0].Items;
+
+        Assert.Equal("details", items[1].Id);
+        Assert.Contains("<h4 id=\"details-2\">Details</h4>", items[0].AnswerHtml);
+    }
+
+    [Fact]
     public void Parse_without_headings_returns_only_an_intro()
     {
         var faq = FaqMarkdownParser.Parse("Coming soon.");

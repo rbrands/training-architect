@@ -14,10 +14,9 @@ public class FaqRepository(CosmosClient client, IConfiguration configuration)
     /// <inheritdoc/>
     public async Task<FaqContent> GetOrCreateAsync()
     {
-        var existing = await GetByIdAsync(FaqContent.DocumentId);
-        if (existing is not null)
-            return existing;
-
-        return await UpsertAsync(new FaqContent { Id = FaqContent.DocumentId });
+        // Reading never writes: the public page calls this, and persisting an empty default here
+        // could overwrite content that the owner saves at the same moment.
+        return await GetByIdAsync(FaqContent.DocumentId)
+            ?? new FaqContent { Id = FaqContent.DocumentId };
     }
 }

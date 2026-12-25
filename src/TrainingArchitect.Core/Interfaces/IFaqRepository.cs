@@ -8,8 +8,9 @@ namespace TrainingArchitect.Core.Interfaces;
 public interface IFaqRepository : IRepository<FaqContent>
 {
     /// <summary>
-    /// Returns the existing FAQ document, or creates and persists an
-    /// empty one if none exists yet.
+    /// Returns the existing FAQ document, or a new empty one if none exists yet.
+    /// The empty document is not persisted until it is saved with
+    /// <see cref="IRepository{T}.UpsertAsync"/>.
     /// </summary>
     Task<FaqContent> GetOrCreateAsync();
 }

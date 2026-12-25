@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using Markdig;
 using Markdig.Renderers;
+using Markdig.Renderers.Html;
 using Markdig.Syntax;
 
 namespace TrainingArchitect.Services;
@@ -57,6 +58,7 @@ public static class FaqMarkdownParser
 
         var document = Markdown.Parse(markdown, Pipeline);
         var usedIds = new HashSet<string>(StringComparer.Ordinal);
+        var headingIds = AssignUniqueIds(document, usedIds);
         var groups = new List<GroupBuilder>();
         var intro = new StringBuilder();
         GroupBuilder? group = null;
@@ -67,7 +69,7 @@ public static class FaqMarkdownParser
             if (block is HeadingBlock { Level: <= GroupLevel } groupHeading)
             {
                 var title = RenderInline(groupHeading);
-                group = new GroupBuilder(CreateId(ToPlainText(groupHeading), "group", usedIds), title);
+                group = new GroupBuilder(headingIds[groupHeading], title);
                 groups.Add(group);
                 item = null;
                 continue;
@@ -81,9 +83,7 @@ public static class FaqMarkdownParser
                     groups.Add(group);
                 }
 
-                item = new ItemBuilder(
-                    CreateId(ToPlainText(questionHeading), "question", usedIds),
-                    RenderInline(questionHeading));
+                item = new ItemBuilder(headingIds[questionHeading], RenderInline(questionHeading));
                 group.Items.Add(item);
                 continue;
             }
@@ -101,6 +101,49 @@ public static class FaqMarkdownParser
                     g.Intro.ToString(),
                     g.Items.Select(i => new FaqItem(i.Id, i.QuestionHtml, i.Answer.ToString())).ToArray()))
                 .ToArray());
+    }
+
+    /// <summary>
+    /// Assigns anchor IDs to group and question headings first, then renames the IDs that
+    /// Markdig generated for headings inside answers when they would collide with them.
+    /// </summary>
+    private static Dictionary<HeadingBlock, string> AssignUniqueIds(MarkdownDocument document, HashSet<string> usedIds)
+    {
+        var headingIds = new Dictionary<HeadingBlock, string>();
+
+        foreach (var block in document)
+        {
+            if (block is HeadingBlock { Level: <= QuestionLevel } heading)
+            {
+                var fallback = heading.Level == QuestionLevel ? "question" : "group";
+                headingIds[heading] = CreateId(ToPlainText(heading), fallback, usedIds);
+            }
+        }
+
+        foreach (var heading in document.Descendants<HeadingBlock>())
+        {
+            if (headingIds.ContainsKey(heading))
+            {
+                continue;
+            }
+
+            var attributes = heading.TryGetAttributes();
+            if (string.IsNullOrEmpty(attributes?.Id))
+            {
+                continue;
+            }
+
+            var baseId = attributes.Id;
+            var id = baseId;
+            for (var suffix = 2; !usedIds.Add(id); suffix++)
+            {
+                id = $"{baseId}-{suffix}";
+            }
+
+            attributes.Id = id;
+        }
+
+        return headingIds;
     }
 
     private static string RenderBlock(Block block)
