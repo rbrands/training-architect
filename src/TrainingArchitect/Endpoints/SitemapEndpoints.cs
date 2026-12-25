@@ -12,6 +12,7 @@ public static class SitemapEndpoints
     private static readonly string[] PublicPagePaths =
     [
         "/",
+        "/faq",
         "/blog",
         "/legal",
         "/privacy",

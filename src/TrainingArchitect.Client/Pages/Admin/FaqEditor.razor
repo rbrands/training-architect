@@ -1,0 +1,119 @@
+@page "/admin/faq"
+@rendermode @(new InteractiveWebAssemblyRenderMode(prerender: true))
+@attribute [Authorize]
+@inject AuthenticationStateProvider AuthStateProvider
+@inject IOwnerService OwnerService
+@inject IFaqRepository FaqRepo
+@inject NavigationManager Nav
+
+<PageTitle>Edit FAQ · @_siteTitle</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Edit FAQ</h2>
+    <div class="d-flex gap-2">
+        <button class="btn btn-outline-secondary btn-sm" @onclick="Cancel">Cancel</button>
+        <button class="btn btn-outline-secondary btn-sm" @onclick="SaveAsync" disabled="@(_saving || _faq is null)">
+            @(_saving ? "Saving…" : "Save")
+        </button>
+    </div>
+</div>
+
+@if (_faq is null)
+{
+    <div class="d-flex justify-content-center py-5">
+        <div class="spinner-border text-secondary" role="status">
+            <span class="visually-hidden">Loading…</span>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card-dark p-4 d-flex flex-column gap-3 mb-4">
+        <div class="form-text text-secondary small">
+            <code>## Heading</code> starts a group, <code>### Heading</code> is a question,
+            and everything below a question is its answer. Text above the first heading is shown as an introduction.
+            Link a single question with <code>/faq#question-text-in-lower-case-with-dashes</code>.
+        </div>
+
+        @if (!string.IsNullOrEmpty(_saveError))
+        {
+            <p class="text-danger small mb-0" role="alert">@_saveError</p>
+        }
+
+        <div>
+            <label class="form-label text-secondary small">Questions and answers (Markdown)</label>
+            <SfRichTextEditor EditorMode="EditorMode.Markdown"
+                              Value="@_faq.Markdown"
+                              ValueChanged="@(value => _faq.Markdown = value ?? string.Empty)"
+                              Readonly="@_saving"
+                              Height="600px">
+                <RichTextEditorToolbarSettings Items="@_toolbarItems" />
+            </SfRichTextEditor>
+        </div>
+    </div>
+}
+
+@code {
+    [CascadingParameter(Name = "SiteTitle")]
+    private string _siteTitle { get; set; } = "Training Architect";
+
+    private FaqContent? _faq;
+    private bool _saving;
+    private string? _saveError;
+
+    private readonly List<ToolbarItemModel> _toolbarItems =
+    [
+        new() { Command = ToolbarCommand.Bold },
+        new() { Command = ToolbarCommand.Italic },
+        new() { Command = ToolbarCommand.Separator },
+        new() { Command = ToolbarCommand.Formats },
+        new() { Command = ToolbarCommand.OrderedList },
+        new() { Command = ToolbarCommand.UnorderedList },
+        new() { Command = ToolbarCommand.Separator },
+        new() { Command = ToolbarCommand.CreateLink },
+        new() { Command = ToolbarCommand.Separator },
+        new() { Command = ToolbarCommand.SourceCode },
+        new() { Command = ToolbarCommand.FullScreen }
+    ];
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!RendererInfo.IsInteractive) return;
+
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        if (!OwnerService.IsOwner(authState.User))
+        {
+            Nav.NavigateTo("/faq");
+            return;
+        }
+
+        _faq = await FaqRepo.GetOrCreateAsync();
+    }
+
+    private async Task SaveAsync()
+    {
+        if (_faq is null) return;
+
+        _saving = true;
+        _saveError = null;
+
+        try
+        {
+            await FaqRepo.UpsertAsync(_faq);
+        }
+        catch (HttpRequestException)
+        {
+            _saveError = "Saving failed. Your changes are still in the editor; please try again.";
+            return;
+        }
+        finally
+        {
+            _saving = false;
+        }
+
+        // Full page load: /faq is a statically rendered page on the host.
+        Nav.NavigateTo("/faq", forceLoad: true);
+    }
+
+    private void Cancel() => Nav.NavigateTo("/faq", forceLoad: true);
+}

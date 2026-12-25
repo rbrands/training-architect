@@ -309,6 +309,7 @@ builder.Services.AddSingleton<ILevelRepository, LevelRepository>();
 builder.Services.AddSingleton<IArticleRepository, ArticleRepository>();
 builder.Services.AddSingleton<IProjectRepository, ProjectRepository>();
 builder.Services.AddSingleton<IAboutRepository, AboutRepository>();
+builder.Services.AddSingleton<IFaqRepository, FaqRepository>();
 builder.Services.AddSingleton<IUsageCounterRepository, UsageCounterRepository>();
 builder.Services.AddHostedService<GlobalUsageCounterRefreshService>();
 
@@ -553,6 +554,7 @@ app.MapGet("/api/user", (HttpContext context) =>
 
 // Admin API endpoints (require SiteAdmin role; called by WASM client)
 app.MapAboutEndpoints();
+app.MapFaqEndpoints();
 app.MapProjectEndpoints();
 app.MapArticleEndpoints();
 app.MapAdminEndpoints();
