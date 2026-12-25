@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using Markdig;
 using Markdig.Extensions.Footnotes;
+using Markdig.Extensions.GenericAttributes;
 using Markdig.Renderers;
 using Markdig.Renderers.Html;
 using Markdig.Syntax;
@@ -51,10 +52,9 @@ public static class FaqMarkdownParser
 
     // Raw HTML is disabled: the FAQ only needs Markdown, and its output is emitted unencoded
     // on a public page. HTML tags in the source are shown as text instead of being executed.
-    private static readonly MarkdownPipeline Pipeline = new MarkdownPipelineBuilder()
-        .UseAdvancedExtensions()
-        .DisableHtml()
-        .Build();
+    // Generic attributes ("{#id .class onclick=...}") are removed for the same reason, and so
+    // that the source cannot set IDs that collide with the question anchors.
+    private static readonly MarkdownPipeline Pipeline = CreatePipeline();
 
     /// <summary>Parses the FAQ Markdown source.</summary>
     /// <param name="markdown">The Markdown source; may be <see langword="null"/> or empty.</param>
@@ -164,6 +164,15 @@ public static class FaqMarkdownParser
         }
 
         return headingIds;
+    }
+
+    private static MarkdownPipeline CreatePipeline()
+    {
+        var builder = new MarkdownPipelineBuilder()
+            .UseAdvancedExtensions()
+            .DisableHtml();
+        builder.Extensions.TryRemove<GenericAttributesExtension>();
+        return builder.Build();
     }
 
     private static string RenderBlock(Block block)

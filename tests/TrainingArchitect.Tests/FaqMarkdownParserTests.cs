@@ -247,6 +247,29 @@ public class FaqMarkdownParserTests
     }
 
     [Fact]
+    public void Parse_ignores_generic_attributes_in_the_source()
+    {
+        const string markdown = """
+            Intro {#details}
+
+            ### Details
+
+            #### More {onclick="alert(1)"}
+
+            Text. {.lead #details}
+            """;
+
+        var faq = FaqMarkdownParser.Parse(markdown);
+        var item = Assert.Single(Assert.Single(faq.Groups).Items);
+        var html = faq.IntroHtml + item.AnswerHtml;
+
+        Assert.Equal("details", item.Id);
+        Assert.DoesNotContain("onclick=", html.Replace("onclick=&quot;", string.Empty));
+        Assert.DoesNotContain("id=\"details\"", html);
+        Assert.DoesNotContain("class=\"lead\"", html);
+    }
+
+    [Fact]
     public void Parse_without_headings_returns_only_an_intro()
     {
         var faq = FaqMarkdownParser.Parse("Coming soon.");
