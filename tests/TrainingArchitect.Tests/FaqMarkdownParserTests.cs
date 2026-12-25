@@ -220,6 +220,33 @@ public class FaqMarkdownParserTests
     }
 
     [Fact]
+    public void Parse_does_not_emit_raw_html_from_the_source()
+    {
+        const string markdown = """
+            Intro <img src=x onerror="alert(1)">
+
+            ## Group <script>alert(2)</script>
+
+            ### Question <b onclick="alert(3)">bold</b>
+
+            <script>alert(4)</script>
+
+            Text with <a href="javascript:alert(5)" onmouseover="alert(6)">inline html</a>.
+            """;
+
+        var faq = FaqMarkdownParser.Parse(markdown);
+        var group = Assert.Single(faq.Groups);
+        var item = Assert.Single(group.Items);
+        var html = faq.IntroHtml + group.TitleHtml + item.QuestionHtml + item.AnswerHtml;
+
+        Assert.DoesNotContain("<script", html);
+        Assert.DoesNotContain("<img", html);
+        Assert.DoesNotContain("<b ", html);
+        Assert.DoesNotContain("<a ", html);
+        Assert.Contains("&lt;script&gt;", html);
+    }
+
+    [Fact]
     public void Parse_without_headings_returns_only_an_intro()
     {
         var faq = FaqMarkdownParser.Parse("Coming soon.");

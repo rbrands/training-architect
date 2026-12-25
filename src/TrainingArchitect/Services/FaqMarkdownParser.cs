@@ -42,14 +42,18 @@ public sealed record FaqItem(string Id, string QuestionHtml, string AnswerHtml);
 /// Convention: a level-2 heading (<c>##</c>) starts a group, a level-3 heading (<c>###</c>)
 /// is a question, and everything up to the next level-2 or level-3 heading is the answer.
 /// Level-1 headings are treated like group headings; deeper headings stay part of the answer.
+/// Raw HTML in the source is not rendered as markup.
 /// </remarks>
 public static class FaqMarkdownParser
 {
     private const int GroupLevel = 2;
     private const int QuestionLevel = 3;
 
+    // Raw HTML is disabled: the FAQ only needs Markdown, and its output is emitted unencoded
+    // on a public page. HTML tags in the source are shown as text instead of being executed.
     private static readonly MarkdownPipeline Pipeline = new MarkdownPipelineBuilder()
         .UseAdvancedExtensions()
+        .DisableHtml()
         .Build();
 
     /// <summary>Parses the FAQ Markdown source.</summary>
