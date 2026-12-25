@@ -6,6 +6,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.13.6] - 2026-12-25
+
 ### Added
 - Added a public FAQ page at `/faq`, linked in the main navigation and listed in the sitemap. Each question is an accordion that opens on click and can be linked directly (`/faq#question-id`).
 - The FAQ content is a single Markdown document that the site owner edits at `/admin/faq`: `##` headings start a group, `###` headings are questions, and the text below a question is its answer.
