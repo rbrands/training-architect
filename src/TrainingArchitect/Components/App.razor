@@ -124,6 +124,34 @@
             }
         };
 
+        // FAQ deep links (/faq#question-id): open the addressed question and scroll to it.
+        window.trainingArchitect.openFaqItemFromHash = function () {
+            if (window.location.hash.length < 2) {
+                return;
+            }
+
+            let target = null;
+            try {
+                target = document.getElementById(decodeURIComponent(window.location.hash.substring(1)));
+            } catch {
+                return;
+            }
+
+            if (target instanceof HTMLDetailsElement && target.classList.contains('faq-item')) {
+                target.open = true;
+                target.scrollIntoView();
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', window.trainingArchitect.openFaqItemFromHash);
+        window.addEventListener('hashchange', window.trainingArchitect.openFaqItemFromHash);
+        window.addEventListener('load', function () {
+            // Static pages are swapped in place by enhanced navigation, without a new page load.
+            if (window.Blazor && typeof window.Blazor.addEventListener === 'function') {
+                window.Blazor.addEventListener('enhancedload', window.trainingArchitect.openFaqItemFromHash);
+            }
+        });
+
         window.trainingArchitect.copyText = async function (text) {
             await navigator.clipboard.writeText(text);
         };

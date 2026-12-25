@@ -1,0 +1,91 @@
+@page "/faq"
+@inject IFaqRepository FaqRepo
+@inject IConfiguration Config
+@using TrainingArchitect.Services
+
+<PageTitle>FAQ · @_siteTitle</PageTitle>
+<HeadContent>
+    <meta name="description" content="@PageDescription" />
+    <meta property="og:title" content="FAQ · @_siteTitle" />
+    <meta property="og:description" content="@PageDescription" />
+    <meta property="og:url" content="@(Config["SiteUrl"])/faq" />
+    <meta property="og:image" content="@(Config["SiteUrl"])/images/training-architect-og.png" />
+</HeadContent>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="fw-bold mb-0">FAQ</h1>
+        <p class="text-secondary mb-0 mt-1">Short answers to common questions, with links to the details.</p>
+    </div>
+    @if (_isOwner)
+    {
+        <a href="/admin/faq" class="btn btn-outline-secondary btn-sm">Edit</a>
+    }
+</div>
+
+@if (_faq is null)
+{
+    <div class="d-flex justify-content-center py-5">
+        <div class="spinner-border text-secondary" role="status">
+            <span class="visually-hidden">Loading…</span>
+        </div>
+    </div>
+}
+else if (!_faq.HasQuestions && string.IsNullOrEmpty(_faq.IntroHtml))
+{
+    <p class="text-secondary text-center py-5">No questions have been added yet.</p>
+}
+else
+{
+    <div class="faq">
+        @if (!string.IsNullOrEmpty(_faq.IntroHtml))
+        {
+            <div class="faq-intro article-content text-secondary">@((MarkupString)_faq.IntroHtml)</div>
+        }
+
+        @foreach (var group in _faq.Groups)
+        {
+            <section class="faq-group">
+                @if (!string.IsNullOrEmpty(group.TitleHtml))
+                {
+                    <h2 id="@group.Id" class="faq-group-title">@((MarkupString)group.TitleHtml)</h2>
+                }
+
+                @if (!string.IsNullOrEmpty(group.IntroHtml))
+                {
+                    <div class="faq-intro article-content text-secondary">@((MarkupString)group.IntroHtml)</div>
+                }
+
+                @foreach (var item in group.Items)
+                {
+                    <details id="@item.Id" class="faq-item">
+                        <summary class="faq-question">
+                            <span>@((MarkupString)item.QuestionHtml)</span>
+                            <span class="faq-toggle" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-answer article-content text-secondary">@((MarkupString)item.AnswerHtml)</div>
+                    </details>
+                }
+            </section>
+        }
+    </div>
+}
+
+@code {
+    private const string PageDescription =
+        "Frequently asked questions about Training Architect: getting started, your data, planning and upload.";
+
+    [CascadingParameter(Name = "IsOwner")]
+    private bool _isOwner { get; set; }
+
+    [CascadingParameter(Name = "SiteTitle")]
+    private string _siteTitle { get; set; } = "Training Architect";
+
+    private FaqDocument? _faq;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var content = await FaqRepo.GetOrCreateAsync();
+        _faq = FaqMarkdownParser.Parse(content.Markdown);
+    }
+}

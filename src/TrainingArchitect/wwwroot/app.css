@@ -820,3 +820,97 @@ article img {
         width: 100%;
     }
 }
+
+/* FAQ page: one accordion per question, built on native <details> elements. */
+.faq-group + .faq-group {
+    margin-top: 2rem;
+}
+
+.faq-group-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    scroll-margin-top: 5.5rem;
+}
+
+.faq-intro {
+    margin-bottom: 1rem;
+}
+
+.faq-item {
+    background-color: var(--ba-card-bg);
+    border: 1px solid var(--ba-border);
+    border-radius: 12px;
+    margin-bottom: 0.6rem;
+    scroll-margin-top: 5.5rem;
+}
+
+.faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    font-weight: 600;
+    color: #1f2328;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 12px;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+.faq-question:hover {
+    background-color: #f6ecd9;
+}
+
+.faq-question:focus-visible {
+    outline: 2px solid #b98a3c;
+    outline-offset: 2px;
+}
+
+/* Plus sign that turns into a minus sign while the answer is open. */
+.faq-toggle {
+    position: relative;
+    flex: 0 0 auto;
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
+.faq-toggle::before,
+.faq-toggle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    margin-top: -1px;
+    background-color: #b98a3c;
+    transition: transform 0.15s ease;
+}
+
+.faq-toggle::after {
+    transform: rotate(90deg);
+}
+
+.faq-item[open] .faq-toggle::after {
+    transform: rotate(0deg);
+}
+
+.faq-answer {
+    padding: 0 1.1rem 0.4rem;
+}
+
+.faq-answer > :last-child {
+    margin-bottom: 0.7rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faq-toggle::before,
+    .faq-toggle::after {
+        transition: none;
+    }
+}

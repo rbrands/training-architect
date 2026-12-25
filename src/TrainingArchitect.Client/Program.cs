@@ -37,6 +37,7 @@ builder.Services.AddScoped<AuthenticationStateProvider, ApiAuthenticationStatePr
 builder.Services.AddScoped<IAthleteRepository, HttpAthleteRepository>();
 builder.Services.AddScoped<ILevelRepository, HttpLevelRepository>();
 builder.Services.AddScoped<IAboutRepository, HttpAboutRepository>();
+builder.Services.AddScoped<IFaqRepository, HttpFaqRepository>();
 builder.Services.AddScoped<IProjectRepository, HttpProjectRepository>();
 builder.Services.AddScoped<IArticleRepository, HttpArticleRepository>();
 builder.Services.AddScoped<IUsageCounterRepository, HttpUsageCounterRepository>();

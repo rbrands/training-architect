@@ -95,6 +95,7 @@ The repository includes a scaffolded front-end for an AI-powered cycling coachin
 |---|---|---|
 | `/coach` | `InteractiveWebAssembly` | Coaching panel; backed by `IChatService` |
 | `/blog` | `InteractiveWebAssembly` | knowledge base with articles around training |
+| `/faq` | Static SSR | Frequently asked questions as accordions; the Markdown source is edited by the owner at `/admin/faq` |
 
 ### Render-mode Strategy
 
@@ -195,7 +196,7 @@ checks exclude `WeightTraining`; missing strength RPE or carbohydrate intake is 
 ### Render Modes
 
 - **Static SSR** is the default render mode for all public pages (`/`, `/blog`, `/blog/{slug}`). This ensures fast initial load times and full SEO indexability without JavaScript requirements. All public pages include full SEO meta tags: title, description, Open Graph (`og:*`), article tags, and canonical URLs. Article detail pages use the article's own title and summary for dynamic meta tags.
-- **InteractiveWebAssembly** is used for admin edit pages (`/admin/about`, `/admin/articleeditor/{id?}`, `/admin/legal`) that require Syncfusion Grid and Rich Text Editor interactivity. These pages live in the `TrainingArchitect.Client` Blazor WebAssembly project and are served by the host server. Data is fetched via minimal API endpoints (`/api/about`, `/api/projects`, `/api/articles`) that require the `SiteAdmin` role.
+- **InteractiveWebAssembly** is used for admin edit pages (`/admin/about`, `/admin/articleeditor/{id?}`, `/admin/legal`, `/admin/faq`) that require Syncfusion Grid and Rich Text Editor interactivity. These pages live in the `TrainingArchitect.Client` Blazor WebAssembly project and are served by the host server. Data is fetched via minimal API endpoints (`/api/about`, `/api/faq`, `/api/projects`, `/api/articles`) that require the `SiteAdmin` role.
 
 ### Owner-Only Editing
 
@@ -248,6 +249,7 @@ All data is stored in the Cosmos DB container configured by the deployment (`cos
 |---|---|
 | `about` | Single document, id = `about` |
 | `article` | One document per article, partition key = `article` |
+| `faq` | Single document, id = `faq`; holds the Markdown source of the FAQ page |
 
 ---
 
