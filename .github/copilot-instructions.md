@@ -34,7 +34,7 @@
   client-side reactivity
 - Owner-only features must always check IOwnerService,
   never rely on UI visibility alone
-- All data access goes through ICosmosDbService
+- All data access goes through repository interfaces in src/TrainingArchitect.Core/Interfaces/
 - Cosmos DB access uses Managed Identity via 
   DefaultAzureCredential - never use primary keys
 
