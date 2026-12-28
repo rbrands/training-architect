@@ -622,7 +622,7 @@ Re-ask the stage question or clarify intent.
 User: "SfGrid is not rendering"
 
 1. Component identified: SfGrid
-2. Load: /skills/syncfusion-blazor-datagrid/SKILL.md
+2. Load: .agents/skills/syncfusion-blazor-datagrid/SKILL.md
 3. Check: @using directives, NuGet package, CSS imports, TValue binding, data source
 4. Fix: Show correct SfGrid setup with proper @using, CSS, and C# data binding
 5. Verify: Confirm issue resolved
