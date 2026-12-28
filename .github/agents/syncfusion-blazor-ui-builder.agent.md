@@ -131,7 +131,7 @@ Run ComponentMapper script to generate icon + Syncfusion Blazor component mappin
 **⚠️ NO CONFIRMATION** - Auto-advance to Stage 4 (only after component validation passes)
 
 ### Stage 4 - Theming & Design System
-Load: `skills/syncfusion-blazor-ui-builder/references/stage-4-theming-and-design-system.md`
+Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-4-theming-and-design-system.md`
 **📖 READ THIS FILE FIRST using read_file tool before confirming design system**
 
 **🎨 DEFAULT THEME: Fluent 2 Light**
