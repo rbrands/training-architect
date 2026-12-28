@@ -65,7 +65,7 @@ src/
 - The `SiteAdmin` App Role (Entra ID) is the single source of truth for owner access
 
 ### Data Access
-- All data access goes through repository interfaces in `TrainingArchitect.Core/Interfaces/`
+- All data access goes through repository interfaces in `src/TrainingArchitect.Core/Interfaces/`
 - Cosmos DB repositories live in `TrainingArchitect.Infrastructure/`
 - Admin API endpoints in `TrainingArchitect/Endpoints/` are protected by the `SiteAdmin` role
 
