@@ -440,7 +440,7 @@ When adding the Syncfusion theme link, you MUST preserve ALL existing stylesheet
 - Document Editor: Will not allow editing
 - Spreadsheet: Will not calculate or display data
 
-**Refer to:** `skills/syncfusion-blazor-ui-builder/references/nuget-packages.md` for complete script reference documentation.
+**Refer to:** `.agents/skills/syncfusion-blazor-ui-builder/references/nuget-packages.md` for complete script reference documentation.
 
 **Step 5: Build Verification (Only After All Checks Pass)**
 Run `dotnet build` verification
