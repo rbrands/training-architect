@@ -693,7 +693,6 @@ Get confirmation before each phase
 - Do not jump stages without user confirmation
 - Require explicit Syncfusion Blazor component names (minimum 3, with Sf* prefix) in Stage 3
 - Require theming system confirmation (CSS framework, Syncfusion theme, colors, spacing, typography, **token storage strategy**) in Stage 4
-- **⚠️ MANDATORY: NuGet packages MUST be installed from nuget.org with latest stable versions** - Always use `--source https://api.nuget.org/v3/index.json`
 - Require **version consistency check** for all Syncfusion.Blazor.* packages in Stage 6
 - Separate theming (Stage 4) from code generation (Stage 5)
 - Separate validation (Stage 7) from code generation (Stage 5)
