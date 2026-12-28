@@ -54,8 +54,6 @@
 ## Local Development Secrets
 - Use dotnet user-secrets for all local development secrets
 - Never use appsettings.Development.json for secrets
-- A set-secrets.sh.example file in the repository root 
-  documents which secrets are required
 - Run `dotnet user-secrets init` is already configured 
   in the host .csproj under `src/TrainingArchitect/`
 - Set secrets with: 
