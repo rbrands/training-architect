@@ -672,7 +672,6 @@ Only proceed to Stage 5 after user approves all theming choices
 Generate .razor and .razor.css files with confirmed decisions
 Validate Blazor code quality and WCAG 2.1 AA compliance
 Insert into project and verify `dotnet build`
-Auto-start project with `dotnet run` if build succeeds
 Get confirmation before each phase
 
 ## Tool Usage by Stage
