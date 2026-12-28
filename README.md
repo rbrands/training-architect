@@ -109,9 +109,6 @@ InteractiveWebAssembly (minimal surface)
   ├─ /coach        ← Training Studio calls the server coaching API
 ```
 
-The WASM surface is kept minimal: only the two pages that require client-side reactivity
-(`/coach`) run as full WASM circuits.
-
 ### Orchestration Plug-in Points
 
 Replace each stub in `TrainingArchitect.Core/Services/` with the real implementation and
