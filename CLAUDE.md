@@ -70,7 +70,6 @@ src/
 - Admin API endpoints in `src/TrainingArchitect/Endpoints/` are protected by the `SiteAdmin` role
 
 ### Training Architect Stubs
-The `/coach` and `/training-plan` pages are scaffolded with stub implementations:
 
 | Interface | Stub | Replace with |
 |---|---|---|
