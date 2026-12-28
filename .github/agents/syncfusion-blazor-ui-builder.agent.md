@@ -487,7 +487,7 @@ Confirmation: Component ready to use + Project running confirmation + All prereq
 - Note specific error type: missing namespace, missing package, wrong parameter, etc.
 
 **Step 2: SKILL FILE CONSULTATION (MANDATORY)**
-- **IDENTIFY** component skill file: `skills/syncfusion-blazor-{component}/SKILL.md`
+- **IDENTIFY** component skill file: `.agents/skills/syncfusion-blazor-{component}/SKILL.md`
   - SfGrid → `syncfusion-blazor-datagrid`
   - SfTextBox → `syncfusion-blazor-inputs` 
   - SfButton → `syncfusion-blazor-buttons`
