@@ -106,7 +106,7 @@ Static SSR (default)
               Decision bubbles up via EventCallback → TODO: forward to agent.
 
 InteractiveWebAssembly (minimal surface)
-  ├─ /coach        ← IChatService scoped per WASM session
+  ├─ /coach        ← Training Studio calls the server coaching API
 ```
 
 The WASM surface is kept minimal: only the two pages that require client-side reactivity
