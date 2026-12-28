@@ -13,8 +13,8 @@
 - Never put real secrets, keys, passwords, or tokens in code
 - All sensitive configuration values must use placeholders 
   in the format __PLACEHOLDER_NAME__
-- Real values belong in appsettings.Development.json (gitignored),
-  Azure App Service Configuration, or GitHub Secrets
+- Real values belong in dotnet user-secrets, Azure App Service
+  Configuration, or GitHub Secrets
 - Never hardcode OIDs, Tenant IDs, Client IDs, or 
   Cosmos DB connection strings
 
