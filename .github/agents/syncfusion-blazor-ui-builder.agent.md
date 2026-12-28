@@ -227,7 +227,7 @@ Verify: Confirm NuGet packages needed for Syncfusion Blazor components
 Confirmation: Ready for dependencies?
 
 ### Stage 6 - Dependencies
-Load: `skills/syncfusion-blazor-ui-builder/references/stage-6-dependencies.md`
+Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-6-dependencies.md`
 **📖 READ THIS FILE FIRST using read_file tool before scanning dependencies**
 
 Scan code for Syncfusion.Blazor using directives
