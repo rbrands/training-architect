@@ -124,7 +124,7 @@ List 3+ component names explicitly with Sf prefix (SfTextBox, SfGrid, SfCheckBox
 - Component Mapping JSON + Syncfusion Blazor Components
 - Icon mappings + "Syncfusion Blazor Components Selected: [Sf*Name1], [Sf*Name2], [Sf*Name3]" + "Icons Selected: [name1], [name2], [name3]"
 - **Validation Status**: ✅ All components verified in Syncfusion Blazor library
-- **Skills Mapping**: Mapping the Concern Skills to Syncfusion Blazor components is critical for accurate code generation in Stage 5. This ensures we generate code that uses actual Syncfusion components with correct parameters and namespaces. **If no Skills are mapped, recheck the 'skills/' directory for relevant skills that can be mapped to the selected Syncfusion components. or ask user for more details to find appropriate skills.**
+- **Skills Mapping**: Mapping the Concern Skills to Syncfusion Blazor components is critical for accurate code generation in Stage 5. This ensures we generate code that uses actual Syncfusion components with correct parameters and namespaces. **If no Skills are mapped, recheck the '.agents/skills/' directory for relevant skills that can be mapped to the selected Syncfusion components. or ask user for more details to find appropriate skills.**
 
 Run ComponentMapper script to generate icon + Syncfusion Blazor component mappings
 
