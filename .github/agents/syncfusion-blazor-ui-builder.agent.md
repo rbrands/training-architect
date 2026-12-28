@@ -444,7 +444,7 @@ When adding the Syncfusion theme link, you MUST preserve ALL existing stylesheet
 
 **Step 5: Build Verification (Only After All Checks Pass)**
 Run `dotnet build` verification
-If build succeeds → Auto-run `dotnet run` to start the Blazor project
+If build succeeds → Auto-run `dotnet run --project src/TrainingArchitect --launch-profile https` from the repository root.
 
 ⚠️ **If build fails → IMMEDIATELY TRIGGER BUILD ERROR RECOVERY PROTOCOL:**
   - ⛔ STOP all activities immediately
