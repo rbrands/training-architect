@@ -134,8 +134,8 @@ Run ComponentMapper script to generate icon + Syncfusion Blazor component mappin
 Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-4-theming-and-design-system.md`
 **📖 READ THIS FILE FIRST using read_file tool before confirming design system**
 
-**🎨 DEFAULT THEME: Fluent 2 Light**
-**IMPORTANT**: Unless explicitly requested otherwise, use **Fluent 2 Light** as the default theme for all components
+**🎨 FALLBACK THEME: Fluent 2 Light**
+**IMPORTANT**: Preserve the existing project theme unless the user requests a change; use **Fluent 2 Light** only when neither a project theme nor a user preference exists.
 - **Syncfusion Theme**: `fluent2` (light mode)
 - **CSS Import**: `_content/Syncfusion.Blazor.Themes/fluent2.css` (or fluent2-dark.css for dark mode)
 - **Rationale**: Fluent 2 provides modern Microsoft design language, excellent accessibility (WCAG AA), and optimal contrast
