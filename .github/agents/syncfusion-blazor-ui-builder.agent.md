@@ -89,7 +89,7 @@ Output: Component type + features summary
 
 
 ### Stage 2 - Project Detection
-Load: `skills/syncfusion-blazor-ui-builder/references/stage-2-project-detection.md`
+Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-2-project-detection.md`
 **📖 READ THIS FILE FIRST using read_file tool before detecting**
 
 Detect: Framework, language, CSS strategy, component directory, formatting
