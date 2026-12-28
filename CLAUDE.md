@@ -55,7 +55,7 @@ src/
 ### Render Mode Rules
 - **Static SSR** is the default for all public pages
 - **InteractiveWebAssembly** only for components that require client-side reactivity:
-  - `/coach` — coaching chat (IChatService)
+  - `/coach` — Training Studio
   - `<PlanConfirmation>` island inside the otherwise-SSR `/training-plan` page
 - Never use `@rendermode InteractiveServer`
 
