@@ -665,7 +665,6 @@ Auto-advance (no confirmation needed)
 Present design system decisions with Blazor/CSS framework alignment, get explicit user confirmation
 Don't Override/conflicts with Project's default themes. 
 Confirm Syncfusion theme usage to pick the concern theme reference(Fluent 2, Bootstrap 5, Material 3, or Tailwind 3)
-If no theme mentioned, use Fluent 2 as default.
 
 Only proceed to Stage 5 after user approves all theming choices
 
