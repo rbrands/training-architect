@@ -66,7 +66,7 @@ src/
 
 ### Data Access
 - All data access goes through repository interfaces in `src/TrainingArchitect.Core/Interfaces/`
-- Cosmos DB repositories live in `TrainingArchitect.Infrastructure/`
+- Cosmos DB repositories live in `src/TrainingArchitect.Infrastructure/`
 - Admin API endpoints in `TrainingArchitect/Endpoints/` are protected by the `SiteAdmin` role
 
 ### Training Architect Stubs
