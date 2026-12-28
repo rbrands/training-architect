@@ -260,7 +260,7 @@ dotnet add package Syncfusion.Blazor.Themes --source https://api.nuget.org/v3/in
 dotnet add package Syncfusion.Blazor.Grid --source https://api.nuget.org/v3/index.json
 dotnet add package Syncfusion.Blazor.Inputs --source https://api.nuget.org/v3/index.json
 ```
-Verify each package installation completes successfully before proceeding.
+Install missing packages only when explicitly requested, then verify each installation before proceeding.
 
 **Step 2: Update Program.cs (Service Registration + Using Statement)**
 Read Program.cs file first, then:
