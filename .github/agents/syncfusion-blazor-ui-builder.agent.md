@@ -550,7 +550,7 @@ Build Error: "The name 'SfGrid' does not exist in the current context"
 
 1. ⛔ STOP - No quick fixes
 2. 📋 Component identified: SfGrid 
-3. 📖 READ: syncfusion-blazor-datagrid/SKILL.md (complete file)
+3. 📖 READ: .agents/skills/syncfusion-blazor-datagrid/SKILL.md (complete file)
 4. ✅ EXTRACT: @using Syncfusion.Blazor.Grids required
 5. ✅ APPLY: Add exact @using directive from skill
 6. ✅ VERIFY: dotnet build succeeds
