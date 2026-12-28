@@ -148,7 +148,7 @@ Before confirming design system, identify the Blazor project type:
 - **Blazor WebApp (Server/Auto-Render):** Theme CSS imports in `Components/App.razor`
 
 Confirm: CSS framework philosophy (Tailwind utility-first / Bootstrap component-first / Material system-first / Greenfield custom)
-Confirm: Syncfusion theme alignment (**DEFAULT: Fluent 2 Light** / Bootstrap5 / Material3 / Tailwind3)
+Confirm: Syncfusion theme alignment (existing project theme / **Fluent 2 Light fallback** / Bootstrap5 / Material3 / Tailwind3)
 Confirm: Color system (OKLCH space, primary + semantic colors, tinted neutrals strategy, dark mode approach)
 Confirm: Spacing scale (framework default or custom, with rationale)
 Confirm: Typography hierarchy (modular scale ratio, minimum 16px body, line height strategy)
