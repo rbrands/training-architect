@@ -86,8 +86,7 @@ graph TD
 ## Training Architect — UI Shell
 
 The repository includes a scaffolded front-end for an AI-powered cycling coaching feature
-("Training Architect"). All orchestration, agent calls, auth flows, and MCP integration are
-**intentionally left as stubs** with `// TODO:` markers pointing to the integration contract.
+("Training Architect").
 
 ### Pages
 
