@@ -31,7 +31,7 @@ Prerequisites for local development:
 - Real values belong in `dotnet user-secrets`, Azure App Service Configuration, or GitHub Secrets
 - Never hardcode OIDs, Tenant IDs, Client IDs, or Cosmos DB connection strings
 - Use `DefaultAzureCredential` for Cosmos DB access, with developer credentials locally and Managed Identity in Azure — never primary keys
-- Key Vault is only used in production; locally all secrets go through `dotnet user-secrets`
+- The Key Vault configuration provider is disabled in Development; local values use dotnet user-secrets, while AzureAd:ClientCertificates still references Key Vault.
 
 ## Code Style
 - Follow standard C# naming conventions (PascalCase for public members, `_camelCase` for private fields)
