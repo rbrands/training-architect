@@ -26,7 +26,7 @@ It is the user interface for the data and coaching layer published in [intervals
 - **Next Best Training** — alongside **Plan Week**, recommend one session using readiness, recent load, weekly targets, calendar constraints, stimulus gaps, and fueling. Relevant prepared athlete data is reused. The athlete dataset's `current_date` determines today; after a completed session, tomorrow's recommendation is preliminary and must be re-checked in the morning. Unknown readiness is stated explicitly and handled conservatively. Recommendations contain at most 100 words plus the main workout's upload JSON, or prose only for rest or insufficient essential data. Both actions share the latest-result review/editor area; generating a new result replaces the previous one. Single-session recommendations are not checked against a full week's TSS target. Upload is never automatic: **Upload Workout** validates the reviewed JSON before uploading and stops if validation fails.
 - **Athlete confirmation flow** — Accept / Adjust / Reject without a full page reload; decision forwarded to the coaching agent
 - **Azure-native** — Cosmos DB, Key Vault, Managed Identity, zero secrets stored anywhere
-  - Key Vault for sensitive configuration — secrets loaded at startup via `AddAzureKeyVault()`, only in production
+  - Key Vault for sensitive configuration — secrets loaded at startup via `AddAzureKeyVault()`, outside Development
   - Application Insights for request tracking, dependency monitoring, and exception logging
 - **Installable PWA shell** — the app ships with a manifest and service worker, but intentionally does not cache content for offline use
 - **Infrastructure as Code** — Bicep templates for all Azure resources
