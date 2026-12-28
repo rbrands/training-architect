@@ -35,8 +35,8 @@
 - Owner-only features must always check IOwnerService,
   never rely on UI visibility alone
 - All data access goes through repository interfaces in src/TrainingArchitect.Core/Interfaces/
-- Cosmos DB access uses Managed Identity via 
-  DefaultAzureCredential - never use primary keys
+- Use DefaultAzureCredential for Cosmos DB access, with developer credentials
+  locally and Managed Identity in Azure - never use primary keys
 
 ## Documentation
 - Keep README.md up to date when adding new features, 
