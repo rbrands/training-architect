@@ -886,7 +886,7 @@ Copy-Item config.example.ps1 config.ps1
 .\setup.ps1 -Secrets
 ```
 
-> **Note:** Key Vault is only used in production. Locally, all secrets are set via `dotnet user-secrets` — no Azure Key Vault connection is required during development.
+> **Note:** The Key Vault configuration provider is disabled in Development. Locally, configure secret values via `dotnet user-secrets`; `AzureAd:ClientCertificates` still references Key Vault.
 
 ### Running the app
 
