@@ -171,7 +171,7 @@ In stage 3, we mapped components and skills. Now we generate code for those comp
 
 **Important** & **Mandatory**: Mapped skills must be read and referenced for correct @using directives, component parameters, and C# types. This ensures generated code is accurate and functional with Syncfusion Blazor components.
 
-Load: `skills/syncfusion-blazor-ui-builder/references/stage-5-code-generation.md`
+Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-5-code-generation.md`
 **📖 READ THIS FILE FIRST using read_file tool before generating code**
 
 **CRITICAL: Remember Project Type from Stage 4**
