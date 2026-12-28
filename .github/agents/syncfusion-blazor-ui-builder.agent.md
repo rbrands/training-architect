@@ -98,7 +98,7 @@ Output: Detected settings summary
 
 
 ### Stage 3 - Layout & Component Mapping
-Load: `skills/syncfusion-blazor-ui-builder/references/stage-3-layout-analysis.md`
+Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-3-layout-analysis.md`
 **📖 READ THIS FILE FIRST using read_file tool before mapping**
 
 **⚠️ MANDATORY: Syncfusion Blazor Component Validation & Fallback Flow**
