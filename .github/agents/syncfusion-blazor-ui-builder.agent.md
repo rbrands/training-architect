@@ -308,7 +308,7 @@ Output:
 
 **If ANY of the above is missing:** ⛔ STOP and return to Stage 6 to complete installation
 ### Stage 7 - Validation
-Load: `skills/syncfusion-blazor-ui-builder/references/stage-7-validation.md` + `assets/validation-rules.md` + `references/web-standards.md` + `build.md`
+Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-7-validation.md` + `.agents/skills/syncfusion-blazor-ui-builder/assets/validation-rules.md` + `.agents/skills/syncfusion-blazor-ui-builder/references/web-standards.md` + `.agents/skills/syncfusion-blazor-ui-builder/references/build.md`
 **📖 READ THESE FILES FIRST using read_file tool before validating**
 
 Validate: WCAG 2.1 AA compliance, Syncfusion Blazor integration, theming consistency, security, performance, C# code quality
