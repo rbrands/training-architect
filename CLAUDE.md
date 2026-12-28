@@ -30,7 +30,7 @@ Prerequisites for local development:
 - All sensitive configuration values must use placeholders in the format `__PLACEHOLDER_NAME__`
 - Real values belong in `dotnet user-secrets`, Azure App Service Configuration, or GitHub Secrets
 - Never hardcode OIDs, Tenant IDs, Client IDs, or Cosmos DB connection strings
-- Cosmos DB access uses Managed Identity via `DefaultAzureCredential` — never primary keys
+- Use `DefaultAzureCredential` for Cosmos DB access, with developer credentials locally and Managed Identity in Azure — never primary keys
 - Key Vault is only used in production; locally all secrets go through `dotnet user-secrets`
 
 ## Code Style
