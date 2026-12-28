@@ -92,7 +92,7 @@ The repository includes a scaffolded front-end for an AI-powered cycling coachin
 
 | Route | Render mode | Description |
 |---|---|---|
-| `/coach` | `InteractiveWebAssembly` | Coaching panel; backed by `IChatService` |
+| `/coach` | `InteractiveWebAssembly` | Training Studio; calls the server coaching API |
 | `/blog` | `InteractiveWebAssembly` | knowledge base with articles around training |
 | `/faq` | Static SSR | Frequently asked questions as accordions; the Markdown source is edited by the owner at `/admin/faq` |
 
