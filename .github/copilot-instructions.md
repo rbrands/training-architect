@@ -30,8 +30,8 @@
 
 ## Architecture
 - Default render mode is Static SSR
-- Only use @rendermode InteractiveWebAssembly for 
-  edit components that require it
+- Only use @rendermode InteractiveWebAssembly for components that require
+  client-side reactivity
 - Owner-only features must always check IOwnerService,
   never rely on UI visibility alone
 - All data access goes through ICosmosDbService
