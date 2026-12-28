@@ -599,7 +599,7 @@ Re-ask the stage question or clarify intent.
 1. **IDENTIFY** the component from the issue (e.g., SfGrid, SfTextBox, SfCheckBox)
 2. **NAVIGATE** to the component skill file:
    - Path: `.agents/skills/syncfusion-blazor-{ComponentName}/SKILL.md`
-   - Example: `skills/syncfusion-blazor-datagrid/SKILL.md`
+   - Example: `.agents/skills/syncfusion-blazor-datagrid/SKILL.md`
 3. **READ** the entire component skill file using `read_file` tool
 4. **DIAGNOSE** against component skill specifications:
    - Required @using directives
