@@ -111,9 +111,7 @@ InteractiveWebAssembly (minimal surface)
 
 ### Orchestration Plug-in Points
 
-Replace each stub in `TrainingArchitect.Core/Services/` with the real implementation and
-re-register it in `TrainingArchitect/Program.cs` (server) and
-`TrainingArchitect.Client/Program.cs` (WASM).
+Replace stubs in `src/TrainingArchitect.Core/Services/`; register `IAuthContext` in `src/TrainingArchitect/Program.cs` and `IChatService` there and in `src/TrainingArchitect.Client/Program.cs`.
 
 | Interface | Stub | Integration point |
 |---|---|---|
