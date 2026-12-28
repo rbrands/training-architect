@@ -76,7 +76,7 @@ src/
 | `IChatService` | `StubChatService` | Real orchestration pipeline (e.g. Microsoft.Extensions.AI / Semantic Kernel) |
 | `IAuthContext` | `StubAuthContext` | OIDC subject claim from `IHttpContextAccessor`; resolve `AthleteTier` server-side |
 
-Register replacements in `TrainingArchitect/Program.cs` (server) and `TrainingArchitect.Client/Program.cs` (WASM).
+Register `IAuthContext` replacements in `src/TrainingArchitect/Program.cs` and `IChatService` replacements there and in `src/TrainingArchitect.Client/Program.cs`.
 
 ## Dependencies
 - Syncfusion Community License is in use — only use `Syncfusion.Blazor.*` packages already referenced
