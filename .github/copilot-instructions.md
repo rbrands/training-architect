@@ -13,8 +13,8 @@
 - Never put real secrets, keys, passwords, or tokens in code
 - All sensitive configuration values must use placeholders 
   in the format __PLACEHOLDER_NAME__
-- Real values belong in appsettings.Development.json (gitignored),
-  Azure App Service Configuration, or GitHub Secrets
+- Real values belong in dotnet user-secrets, Azure App Service
+  Configuration, or GitHub Secrets
 - Never hardcode OIDs, Tenant IDs, Client IDs, or 
   Cosmos DB connection strings
 
@@ -30,13 +30,13 @@
 
 ## Architecture
 - Default render mode is Static SSR
-- Only use @rendermode InteractiveWebAssembly for 
-  edit components that require it
+- Only use @rendermode InteractiveWebAssembly for components that require
+  client-side reactivity
 - Owner-only features must always check IOwnerService,
   never rely on UI visibility alone
-- All data access goes through ICosmosDbService
-- Cosmos DB access uses Managed Identity via 
-  DefaultAzureCredential - never use primary keys
+- All data access goes through repository interfaces in src/TrainingArchitect.Core/Interfaces/
+- Use DefaultAzureCredential for Cosmos DB access, with developer credentials
+  locally and Managed Identity in Azure - never use primary keys
 
 ## Documentation
 - Keep README.md up to date when adding new features, 
@@ -54,8 +54,6 @@
 ## Local Development Secrets
 - Use dotnet user-secrets for all local development secrets
 - Never use appsettings.Development.json for secrets
-- A set-secrets.sh.example file in the repository root 
-  documents which secrets are required
 - Run `dotnet user-secrets init` is already configured 
   in the host .csproj under `src/TrainingArchitect/`
 - Set secrets with: 

@@ -5,7 +5,7 @@ description: "Orchestrate 8-stage Blazor UI development with Syncfusion Blazor c
 
 # Blazor UI Builder Orchestrator Agent
 
-**Orchestrates**: Blazor UI Builder Skill: `{.agent-root}/skills/syncfusion-blazor-ui-builder/SKILL.md`
+**Orchestrates**: Read `.agents/skills/syncfusion-blazor-ui-builder/SKILL.md`; skill paths are relative to the repository root.
 **Purpose**: Enforces 8-stage workflow for .razor component generation with Syncfusion Blazor selection, Blazor theming, and production-ready validation
 
 ---
@@ -80,7 +80,7 @@ description: "Orchestrate 8-stage Blazor UI development with Syncfusion Blazor c
 ## Stage Execution
 
 ### Stage 1 - Intent Analysis
-Load: `skills/syncfusion-blazor-ui-builder/references/stage-1-intent-analysis.md`
+Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-1-intent-analysis.md`
 **📖 READ THIS FILE FIRST using read_file tool before analyzing**
 
 Analyze: User requirements for component type, features, and structure
@@ -89,7 +89,7 @@ Output: Component type + features summary
 
 
 ### Stage 2 - Project Detection
-Load: `skills/syncfusion-blazor-ui-builder/references/stage-2-project-detection.md`
+Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-2-project-detection.md`
 **📖 READ THIS FILE FIRST using read_file tool before detecting**
 
 Detect: Framework, language, CSS strategy, component directory, formatting
@@ -98,7 +98,7 @@ Output: Detected settings summary
 
 
 ### Stage 3 - Layout & Component Mapping
-Load: `skills/syncfusion-blazor-ui-builder/references/stage-3-layout-analysis.md`
+Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-3-layout-analysis.md`
 **📖 READ THIS FILE FIRST using read_file tool before mapping**
 
 **⚠️ MANDATORY: Syncfusion Blazor Component Validation & Fallback Flow**
@@ -124,18 +124,18 @@ List 3+ component names explicitly with Sf prefix (SfTextBox, SfGrid, SfCheckBox
 - Component Mapping JSON + Syncfusion Blazor Components
 - Icon mappings + "Syncfusion Blazor Components Selected: [Sf*Name1], [Sf*Name2], [Sf*Name3]" + "Icons Selected: [name1], [name2], [name3]"
 - **Validation Status**: ✅ All components verified in Syncfusion Blazor library
-- **Skills Mapping**: Mapping the Concern Skills to Syncfusion Blazor components is critical for accurate code generation in Stage 5. This ensures we generate code that uses actual Syncfusion components with correct parameters and namespaces. **If no Skills are mapped, recheck the 'skills/' directory for relevant skills that can be mapped to the selected Syncfusion components. or ask user for more details to find appropriate skills.**
+- **Skills Mapping**: Mapping the Concern Skills to Syncfusion Blazor components is critical for accurate code generation in Stage 5. This ensures we generate code that uses actual Syncfusion components with correct parameters and namespaces. **If no Skills are mapped, recheck the '.agents/skills/' directory for relevant skills that can be mapped to the selected Syncfusion components. or ask user for more details to find appropriate skills.**
 
 Run ComponentMapper script to generate icon + Syncfusion Blazor component mappings
 
 **⚠️ NO CONFIRMATION** - Auto-advance to Stage 4 (only after component validation passes)
 
 ### Stage 4 - Theming & Design System
-Load: `skills/syncfusion-blazor-ui-builder/references/stage-4-theming-and-design-system.md`
+Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-4-theming-and-design-system.md`
 **📖 READ THIS FILE FIRST using read_file tool before confirming design system**
 
-**🎨 DEFAULT THEME: Fluent 2 Light**
-**IMPORTANT**: Unless explicitly requested otherwise, use **Fluent 2 Light** as the default theme for all components
+**🎨 FALLBACK THEME: Fluent 2 Light**
+**IMPORTANT**: Preserve the existing project theme unless the user requests a change; use **Fluent 2 Light** only when neither a project theme nor a user preference exists.
 - **Syncfusion Theme**: `fluent2` (light mode)
 - **CSS Import**: `_content/Syncfusion.Blazor.Themes/fluent2.css` (or fluent2-dark.css for dark mode)
 - **Rationale**: Fluent 2 provides modern Microsoft design language, excellent accessibility (WCAG AA), and optimal contrast
@@ -148,7 +148,7 @@ Before confirming design system, identify the Blazor project type:
 - **Blazor WebApp (Server/Auto-Render):** Theme CSS imports in `Components/App.razor`
 
 Confirm: CSS framework philosophy (Tailwind utility-first / Bootstrap component-first / Material system-first / Greenfield custom)
-Confirm: Syncfusion theme alignment (**DEFAULT: Fluent 2 Light** / Bootstrap5 / Material3 / Tailwind3)
+Confirm: Syncfusion theme alignment (existing project theme / **Fluent 2 Light fallback** / Bootstrap5 / Material3 / Tailwind3)
 Confirm: Color system (OKLCH space, primary + semantic colors, tinted neutrals strategy, dark mode approach)
 Confirm: Spacing scale (framework default or custom, with rationale)
 Confirm: Typography hierarchy (modular scale ratio, minimum 16px body, line height strategy)
@@ -171,7 +171,7 @@ In stage 3, we mapped components and skills. Now we generate code for those comp
 
 **Important** & **Mandatory**: Mapped skills must be read and referenced for correct @using directives, component parameters, and C# types. This ensures generated code is accurate and functional with Syncfusion Blazor components.
 
-Load: `skills/syncfusion-blazor-ui-builder/references/stage-5-code-generation.md`
+Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-5-code-generation.md`
 **📖 READ THIS FILE FIRST using read_file tool before generating code**
 
 **CRITICAL: Remember Project Type from Stage 4**
@@ -227,7 +227,7 @@ Verify: Confirm NuGet packages needed for Syncfusion Blazor components
 Confirmation: Ready for dependencies?
 
 ### Stage 6 - Dependencies
-Load: `skills/syncfusion-blazor-ui-builder/references/stage-6-dependencies.md`
+Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-6-dependencies.md`
 **📖 READ THIS FILE FIRST using read_file tool before scanning dependencies**
 
 Scan code for Syncfusion.Blazor using directives
@@ -260,7 +260,7 @@ dotnet add package Syncfusion.Blazor.Themes --source https://api.nuget.org/v3/in
 dotnet add package Syncfusion.Blazor.Grid --source https://api.nuget.org/v3/index.json
 dotnet add package Syncfusion.Blazor.Inputs --source https://api.nuget.org/v3/index.json
 ```
-Verify each package installation completes successfully before proceeding.
+Install missing packages only when explicitly requested, then verify each installation before proceeding.
 
 **Step 2: Update Program.cs (Service Registration + Using Statement)**
 Read Program.cs file first, then:
@@ -308,7 +308,7 @@ Output:
 
 **If ANY of the above is missing:** ⛔ STOP and return to Stage 6 to complete installation
 ### Stage 7 - Validation
-Load: `skills/syncfusion-blazor-ui-builder/references/stage-7-validation.md` + `assets/validation-rules.md` + `references/web-standards.md` + `build.md`
+Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-7-validation.md` + `.agents/skills/syncfusion-blazor-ui-builder/assets/validation-rules.md` + `.agents/skills/syncfusion-blazor-ui-builder/references/web-standards.md` + `.agents/skills/syncfusion-blazor-ui-builder/references/build.md`
 **📖 READ THESE FILES FIRST using read_file tool before validating**
 
 Validate: WCAG 2.1 AA compliance, Syncfusion Blazor integration, theming consistency, security, performance, C# code quality
@@ -440,11 +440,11 @@ When adding the Syncfusion theme link, you MUST preserve ALL existing stylesheet
 - Document Editor: Will not allow editing
 - Spreadsheet: Will not calculate or display data
 
-**Refer to:** `skills/syncfusion-blazor-ui-builder/references/nuget-packages.md` for complete script reference documentation.
+**Refer to:** `.agents/skills/syncfusion-blazor-ui-builder/references/nuget-packages.md` for complete script reference documentation.
 
 **Step 5: Build Verification (Only After All Checks Pass)**
 Run `dotnet build` verification
-If build succeeds → Auto-run `dotnet run` to start the Blazor project
+If build succeeds → Auto-run `dotnet run --project src/TrainingArchitect --launch-profile https` from the repository root.
 
 ⚠️ **If build fails → IMMEDIATELY TRIGGER BUILD ERROR RECOVERY PROTOCOL:**
   - ⛔ STOP all activities immediately
@@ -487,7 +487,7 @@ Confirmation: Component ready to use + Project running confirmation + All prereq
 - Note specific error type: missing namespace, missing package, wrong parameter, etc.
 
 **Step 2: SKILL FILE CONSULTATION (MANDATORY)**
-- **IDENTIFY** component skill file: `skills/syncfusion-blazor-{component}/SKILL.md`
+- **IDENTIFY** component skill file: `.agents/skills/syncfusion-blazor-{component}/SKILL.md`
   - SfGrid → `syncfusion-blazor-datagrid`
   - SfTextBox → `syncfusion-blazor-inputs` 
   - SfButton → `syncfusion-blazor-buttons`
@@ -550,7 +550,7 @@ Build Error: "The name 'SfGrid' does not exist in the current context"
 
 1. ⛔ STOP - No quick fixes
 2. 📋 Component identified: SfGrid 
-3. 📖 READ: syncfusion-blazor-datagrid/SKILL.md (complete file)
+3. 📖 READ: .agents/skills/syncfusion-blazor-datagrid/SKILL.md (complete file)
 4. ✅ EXTRACT: @using Syncfusion.Blazor.Grids required
 5. ✅ APPLY: Add exact @using directive from skill
 6. ✅ VERIFY: dotnet build succeeds
@@ -598,8 +598,8 @@ Re-ask the stage question or clarify intent.
 
 1. **IDENTIFY** the component from the issue (e.g., SfGrid, SfTextBox, SfCheckBox)
 2. **NAVIGATE** to the component skill file:
-   - Path: `skills/syncfusion-blazor-{ComponentName}/SKILL.md`
-   - Example: `skills/syncfusion-blazor-datagrid/SKILL.md`
+   - Path: `.agents/skills/syncfusion-blazor-{ComponentName}/SKILL.md`
+   - Example: `.agents/skills/syncfusion-blazor-datagrid/SKILL.md`
 3. **READ** the entire component skill file using `read_file` tool
 4. **DIAGNOSE** against component skill specifications:
    - Required @using directives
@@ -622,7 +622,7 @@ Re-ask the stage question or clarify intent.
 User: "SfGrid is not rendering"
 
 1. Component identified: SfGrid
-2. Load: /skills/syncfusion-blazor-datagrid/SKILL.md
+2. Load: .agents/skills/syncfusion-blazor-datagrid/SKILL.md
 3. Check: @using directives, NuGet package, CSS imports, TValue binding, data source
 4. Fix: Show correct SfGrid setup with proper @using, CSS, and C# data binding
 5. Verify: Confirm issue resolved
@@ -665,7 +665,6 @@ Auto-advance (no confirmation needed)
 Present design system decisions with Blazor/CSS framework alignment, get explicit user confirmation
 Don't Override/conflicts with Project's default themes. 
 Confirm Syncfusion theme usage to pick the concern theme reference(Fluent 2, Bootstrap 5, Material 3, or Tailwind 3)
-If no theme mentioned, use Fluent 2 as default.
 
 Only proceed to Stage 5 after user approves all theming choices
 
@@ -673,7 +672,6 @@ Only proceed to Stage 5 after user approves all theming choices
 Generate .razor and .razor.css files with confirmed decisions
 Validate Blazor code quality and WCAG 2.1 AA compliance
 Insert into project and verify `dotnet build`
-Auto-start project with `dotnet run` if build succeeds
 Get confirmation before each phase
 
 ## Tool Usage by Stage
@@ -695,7 +693,6 @@ Get confirmation before each phase
 - Do not jump stages without user confirmation
 - Require explicit Syncfusion Blazor component names (minimum 3, with Sf* prefix) in Stage 3
 - Require theming system confirmation (CSS framework, Syncfusion theme, colors, spacing, typography, **token storage strategy**) in Stage 4
-- **⚠️ MANDATORY: NuGet packages MUST be installed from nuget.org with latest stable versions** - Always use `--source https://api.nuget.org/v3/index.json`
 - Require **version consistency check** for all Syncfusion.Blazor.* packages in Stage 6
 - Separate theming (Stage 4) from code generation (Stage 5)
 - Separate validation (Stage 7) from code generation (Stage 5)

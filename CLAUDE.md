@@ -30,8 +30,8 @@ Prerequisites for local development:
 - All sensitive configuration values must use placeholders in the format `__PLACEHOLDER_NAME__`
 - Real values belong in `dotnet user-secrets`, Azure App Service Configuration, or GitHub Secrets
 - Never hardcode OIDs, Tenant IDs, Client IDs, or Cosmos DB connection strings
-- Cosmos DB access uses Managed Identity via `DefaultAzureCredential` — never primary keys
-- Key Vault is only used in production; locally all secrets go through `dotnet user-secrets`
+- Use `DefaultAzureCredential` for Cosmos DB access, with developer credentials locally and Managed Identity in Azure — never primary keys
+- The Key Vault configuration provider is disabled in Development; local values use dotnet user-secrets, while AzureAd:ClientCertificates still references Key Vault.
 
 ## Code Style
 - Follow standard C# naming conventions (PascalCase for public members, `_camelCase` for private fields)
@@ -55,7 +55,7 @@ src/
 ### Render Mode Rules
 - **Static SSR** is the default for all public pages
 - **InteractiveWebAssembly** only for components that require client-side reactivity:
-  - `/coach` — coaching chat (IChatService)
+  - `/coach` — Training Studio
   - `<PlanConfirmation>` island inside the otherwise-SSR `/training-plan` page
 - Never use `@rendermode InteractiveServer`
 
@@ -65,19 +65,18 @@ src/
 - The `SiteAdmin` App Role (Entra ID) is the single source of truth for owner access
 
 ### Data Access
-- All data access goes through repository interfaces in `TrainingArchitect.Core/Interfaces/`
-- Cosmos DB repositories live in `TrainingArchitect.Infrastructure/`
-- Admin API endpoints in `TrainingArchitect/Endpoints/` are protected by the `SiteAdmin` role
+- All data access goes through repository interfaces in `src/TrainingArchitect.Core/Interfaces/`
+- Cosmos DB repositories live in `src/TrainingArchitect.Infrastructure/`
+- Admin API endpoints in `src/TrainingArchitect/Endpoints/` are protected by the `SiteAdmin` role
 
 ### Training Architect Stubs
-The `/coach` and `/training-plan` pages are scaffolded with stub implementations:
 
 | Interface | Stub | Replace with |
 |---|---|---|
 | `IChatService` | `StubChatService` | Real orchestration pipeline (e.g. Microsoft.Extensions.AI / Semantic Kernel) |
 | `IAuthContext` | `StubAuthContext` | OIDC subject claim from `IHttpContextAccessor`; resolve `AthleteTier` server-side |
 
-Register replacements in `TrainingArchitect/Program.cs` (server) and `TrainingArchitect.Client/Program.cs` (WASM).
+Register `IAuthContext` replacements in `src/TrainingArchitect/Program.cs` and `IChatService` replacements there and in `src/TrainingArchitect.Client/Program.cs`.
 
 ## Dependencies
 - Syncfusion Community License is in use — only use `Syncfusion.Blazor.*` packages already referenced

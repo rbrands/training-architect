@@ -26,7 +26,7 @@ It is the user interface for the data and coaching layer published in [intervals
 - **Next Best Training** — alongside **Plan Week**, recommend one session using readiness, recent load, weekly targets, calendar constraints, stimulus gaps, and fueling. Relevant prepared athlete data is reused. The athlete dataset's `current_date` determines today; after a completed session, tomorrow's recommendation is preliminary and must be re-checked in the morning. Unknown readiness is stated explicitly and handled conservatively. Recommendations contain at most 100 words plus the main workout's upload JSON, or prose only for rest or insufficient essential data. Both actions share the latest-result review/editor area; generating a new result replaces the previous one. Single-session recommendations are not checked against a full week's TSS target. Upload is never automatic: **Upload Workout** validates the reviewed JSON before uploading and stops if validation fails.
 - **Athlete confirmation flow** — Accept / Adjust / Reject without a full page reload; decision forwarded to the coaching agent
 - **Azure-native** — Cosmos DB, Key Vault, Managed Identity, zero secrets stored anywhere
-  - Key Vault for sensitive configuration — secrets loaded at startup via `AddAzureKeyVault()`, only in production
+  - Key Vault for sensitive configuration — secrets loaded at startup via `AddAzureKeyVault()`, outside Development
   - Application Insights for request tracking, dependency monitoring, and exception logging
 - **Installable PWA shell** — the app ships with a manifest and service worker, but intentionally does not cache content for offline use
 - **Infrastructure as Code** — Bicep templates for all Azure resources
@@ -86,15 +86,14 @@ graph TD
 ## Training Architect — UI Shell
 
 The repository includes a scaffolded front-end for an AI-powered cycling coaching feature
-("Training Architect"). All orchestration, agent calls, auth flows, and MCP integration are
-**intentionally left as stubs** with `// TODO:` markers pointing to the integration contract.
+("Training Architect").
 
 ### Pages
 
 | Route | Render mode | Description |
 |---|---|---|
-| `/coach` | `InteractiveWebAssembly` | Coaching panel; backed by `IChatService` |
-| `/blog` | `InteractiveWebAssembly` | knowledge base with articles around training |
+| `/coach` | `InteractiveWebAssembly` | Training Studio; calls the server coaching API |
+| `/blog` | Static SSR | knowledge base with articles around training |
 | `/faq` | Static SSR | Frequently asked questions as accordions; the Markdown source is edited by the owner at `/admin/faq` |
 
 ### Render-mode Strategy
@@ -107,17 +106,12 @@ Static SSR (default)
               Decision bubbles up via EventCallback → TODO: forward to agent.
 
 InteractiveWebAssembly (minimal surface)
-  ├─ /coach        ← IChatService scoped per WASM session
+  ├─ /coach        ← Training Studio calls the server coaching API
 ```
-
-The WASM surface is kept minimal: only the two pages that require client-side reactivity
-(`/coach`) run as full WASM circuits.
 
 ### Orchestration Plug-in Points
 
-Replace each stub in `TrainingArchitect.Core/Services/` with the real implementation and
-re-register it in `TrainingArchitect/Program.cs` (server) and
-`TrainingArchitect.Client/Program.cs` (WASM).
+Replace stubs in `src/TrainingArchitect.Core/Services/`; register `IAuthContext` in `src/TrainingArchitect/Program.cs` and `IChatService` there and in `src/TrainingArchitect.Client/Program.cs`.
 
 | Interface | Stub | Integration point |
 |---|---|---|
@@ -892,7 +886,7 @@ Copy-Item config.example.ps1 config.ps1
 .\setup.ps1 -Secrets
 ```
 
-> **Note:** Key Vault is only used in production. Locally, all secrets are set via `dotnet user-secrets` — no Azure Key Vault connection is required during development.
+> **Note:** The Key Vault configuration provider is disabled in Development. Locally, configure secret values via `dotnet user-secrets`; `AzureAd:ClientCertificates` still references Key Vault.
 
 ### Running the app
 
