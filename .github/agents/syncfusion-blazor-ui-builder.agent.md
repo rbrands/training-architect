@@ -5,7 +5,7 @@ description: "Orchestrate 8-stage Blazor UI development with Syncfusion Blazor c
 
 # Blazor UI Builder Orchestrator Agent
 
-**Orchestrates**: Blazor UI Builder Skill: `{.agent-root}/skills/syncfusion-blazor-ui-builder/SKILL.md`
+**Orchestrates**: Read `.agents/skills/syncfusion-blazor-ui-builder/SKILL.md`; skill paths are relative to the repository root.
 **Purpose**: Enforces 8-stage workflow for .razor component generation with Syncfusion Blazor selection, Blazor theming, and production-ready validation
 
 ---
