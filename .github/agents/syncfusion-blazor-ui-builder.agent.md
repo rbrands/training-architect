@@ -80,7 +80,7 @@ description: "Orchestrate 8-stage Blazor UI development with Syncfusion Blazor c
 ## Stage Execution
 
 ### Stage 1 - Intent Analysis
-Load: `skills/syncfusion-blazor-ui-builder/references/stage-1-intent-analysis.md`
+Load: `.agents/skills/syncfusion-blazor-ui-builder/references/stage-1-intent-analysis.md`
 **📖 READ THIS FILE FIRST using read_file tool before analyzing**
 
 Analyze: User requirements for component type, features, and structure
